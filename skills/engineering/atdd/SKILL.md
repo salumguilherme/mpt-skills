@@ -25,7 +25,7 @@ The test author and the builder each call the Skill tool with the inner skill fi
 ## The test author
 
 1. Call the Skill tool with the inner skill, as above.
-2. Write one acceptance test for each criterion, and no production code.
+2. Write one acceptance test for each criterion, and no production code. A criterion with no expected result, or one that can't be observed at a confirmed seam, gets no test: report it as an open question.
 3. Run them. Each must fail for the right reason.
 4. Commit the acceptance tests on their own, before any code.
 5. Report the commit, the test files, why each test fails and any open question. Stop.

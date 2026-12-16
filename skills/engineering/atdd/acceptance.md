@@ -45,7 +45,7 @@ Written during the build, only because the acceptance test can't reach this chea
 
 ```typescript
 // Inner test: an unavailable discount service leaves the total unchanged (AC1's edge case).
-// AC1 can't reach it: the top seam can't make the discount service fail without a fake.
+// The acceptance test for AC1 can't reach it: the top seam can't make the discount service fail without a fake.
 test("charges full price when the discount service is down", async () => {
   const cart = createCart();
   cart.add({ sku: "mug", price: "40.00" });
