@@ -7,11 +7,13 @@ From a spec's `## Acceptance Criteria`, in the form `AC<n> (story <n>): Given, w
 ```
 AC1 (story 2): Given a cart of 2 items at $40.00 each and the code SAVE10,
 when the customer checks out, then the total is "72.00".
+  Edge case: if the discount service is unavailable, the code is ignored
+  and the total is "80.00".
 ```
 
 ## Its acceptance test
 
-One test, the criterion id in its name, the expected value copied from the criterion. The seam is `checkout`, the highest confirmed one that can observe the total.
+One test, its name beginning with the criterion id, the expected value copied from the criterion. The seam is `checkout`, the highest confirmed one that can observe the total.
 
 ```typescript
 test("AC1: SAVE10 takes 10% off a cart of two $40.00 items", async () => {
@@ -39,17 +41,18 @@ A wrong failure is fixed in the test and run again. The test is committed only o
 
 ## An inner test
 
-Written during the build, only because the acceptance test can't reach this cheaply. The comment names the behaviour and the reason.
+Written during the build, only because the acceptance test can't reach this cheaply. The comment names the behaviour and the reason, and the name does not begin with a criterion id.
 
 ```typescript
-// Inner test: an expired SAVE10 code is ignored.
-// AC1 can't reach it: it would need the clock set past the expiry through checkout.
-test("expired code leaves the total unchanged", async () => {
+// Inner test: an unavailable discount service leaves the total unchanged (AC1's edge case).
+// AC1 can't reach it: the top seam can't make the discount service fail without a fake.
+test("charges full price when the discount service is down", async () => {
   const cart = createCart();
   cart.add({ sku: "mug", price: "40.00" });
-  const result = await checkout(cart, { code: "SAVE10" }, { now: "2027-01-01" });
-  expect(result.total).toBe("40.00");
+  cart.add({ sku: "mug", price: "40.00" });
+  const result = await checkout(cart, { code: "SAVE10" }, { discounts: failingDiscounts() });
+  expect(result.total).toBe("80.00");
 });
 ```
 
-Its expected value, "40.00", is the price of the one item: decided before the code ran, not read from its output.
+Its expected value, "80.00", is the one AC1's edge case states: decided before the code ran, not read from its output.
