@@ -46,6 +46,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
 - **What it delivers**: the end-to-end behaviour this ticket makes work
+- **Criteria**: the criterion ids it carries
 
 Ask the user:
 
@@ -66,6 +67,8 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 Do NOT close or modify any parent issue.
 
+Acceptance criteria come from the spec's `## Acceptance Criteria`. Each spec criterion goes in exactly one ticket, the one whose slice makes it pass, and none is left out. With no spec (the tickets come from a plan or the conversation), write each criterion as one concrete example: inputs or starting state, action, expected result with literal values. A ticket that makes no spec criterion pass (a prefactor, a step of a wide refactor) says what shows it is done.
+
 <local-ticket-template>
 
 # <NN>: <Ticket title>
@@ -76,8 +79,7 @@ Do NOT close or modify any parent issue.
 
 **Status:** ready-for-agent
 
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
+- [ ] The spec criteria this ticket makes pass, copied word for word with their ids (`AC1 (story 3): Given ..., when ..., then ...`)
 
 </local-ticket-template>
 
@@ -93,8 +95,7 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 ## Acceptance criteria
 
-- [ ] Criterion 1
-- [ ] Criterion 2
+- [ ] The spec criteria this ticket makes pass, copied word for word with their ids
 
 ## Blocked by
 
