@@ -26,7 +26,7 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 Everything lands on one branch. Each implementer:
 
 1. confirms its worktree is based on the integration branch before it starts,
-2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time (or with [tld](https://aihero.dev/skills-tld), code then test, when you or the spec ask for test-last),
+2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time (or with [tld](https://aihero.dev/skills-tld), code then test, when you or the spec ask for test-last, or with [atdd](https://aihero.dev/skills-atdd) when you, the spec or your `CLAUDE.md` or `AGENTS.md` ask for acceptance tests first). Under `atdd`, a fresh [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) writes and commits each ticket's failing acceptance tests before that ticket's implementer starts. The implementer may not change them, and the merge is held if it did,
 3. merges the integration branch tip into its own branch before reporting done, so landing it is a fast-forward.
 
 The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge. At the end it rewrites the PR body, comments the code review's reports on the PR and marks it ready. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
@@ -45,11 +45,19 @@ No, not any more. One user who liked the in-progress version had exactly this co
 
 **Its review and fix loop ran for hours, or kept "fixing" tickets that hadn't been built yet.**
 
-Both happen when `code-review` runs anywhere other than the one point the skill gives it. It compares the code against the whole spec, so it only makes sense once every ticket has landed. If it runs mid-run, every unbuilt ticket reads as a failure. The agent then builds that ticket, and that triggers another review. At the end, the skill runs `code-review` once and sends every finding to one fix subagent, which always uses the run's build skill (`tdd` or `tld`), but it doesn't yet say when to stop after that fix. One user reported a five-ticket feature where "the review and fix loop took roughly four hours". If you see a second broad review start, tell it to run focused checks for the fixed findings and stop. Expect that first review to find real problems. The run's output is a draft that the review completes, not something to ship on its own.
+Both happen when `code-review` runs anywhere other than the one point the skill gives it. It compares the code against the whole spec, so it only makes sense once every ticket has landed. If it runs mid-run, every unbuilt ticket reads as a failure. The agent then builds that ticket, and that triggers another review. At the end, the skill runs `code-review` once and sends every finding to one fix subagent, which always uses the run's build skill (`tdd`, `tld` or `atdd`), but it doesn't yet say when to stop after that fix. One user reported a five-ticket feature where "the review and fix loop took roughly four hours". If you see a second broad review start, tell it to run focused checks for the fixed findings and stop. Expect that first review to find real problems. The run's output is a draft that the review completes, not something to ship on its own.
 
 **Does it drive tdd like implement does?**
 
-It does now, though it didn't at first. Users running the in-progress version noticed that "the implementer subagents don't inherit the /tdd directive", so red-green stopped as soon as they scaled up from one ticket to a whole spec. Each implementer now builds its ticket with `tdd`. There is still no step where you agree seams interactively, as there is in an `implement` session, so name the seams in the spec or the tickets if you want them pinned. A test-last run is the exception. The orchestrator settles `tdd` or `tld` once, at the start, and names it in every implementer's prompt, because a fresh subagent can't see what you asked for. It picks `tld` when you or the spec ask for test-last, or when your `CLAUDE.md` or `AGENTS.md` says to avoid `tdd`. If the run is `tld` and neither the spec nor the tickets name the seams, it agrees them with you before any implementer starts, and each implementer takes those as its confirmed seams.
+It does now, though it didn't at first. Users running the in-progress version noticed that "the implementer subagents don't inherit the /tdd directive", so red-green stopped as soon as they scaled up from one ticket to a whole spec. Each implementer now builds its ticket with `tdd`. There is still no step where you agree seams interactively, as there is in an `implement` session, so name the seams in the spec or the tickets if you want them pinned. A test-last or acceptance-test run is the exception. The orchestrator settles the build skill once, at the start, and names it in every implementer's prompt, because a fresh subagent can't see what you asked for:
+
+| Build skill | Picked when |
+| --- | --- |
+| `atdd`, with `tld` inside it by default or `tdd` when you name it | You, the spec or your `CLAUDE.md` or `AGENTS.md` ask for it |
+| `tld` | You or the spec ask for test-last, or your `CLAUDE.md` or `AGENTS.md` says to avoid `tdd` |
+| `tdd` | Neither |
+
+If the run is `tld` or `atdd` and neither the spec nor the tickets name the seams, it agrees them with you before any subagent starts, and each takes those as its confirmed seams. Under `atdd` it also checks that every ticket carries acceptance criteria with literal expected results, and settles any that don't with you first.
 
 **Two implementers running in parallel collided on the same file, or picked different names for the same thing.**
 
@@ -71,7 +79,7 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 
 - Several implementers are running at once whenever the graph allows, not one after another.
 - A ticket starts as soon as its last blocker lands on the integration branch, not when the whole run ends.
-- Every ticket's trace shows `tdd` running, with a failing test before the code (or `tld`, with each slice's test straight after its code, when test-last was asked for).
+- Every ticket's trace shows `tdd` running, with a failing test before the code (or `tld`, with each slice's test straight after its code, when test-last was asked for, or `atdd`, with a ticket's failing acceptance tests committed before its implementer starts, when acceptance tests first were asked for).
 - Merges into the integration branch are fast-forwards, not conflict resolutions.
 - The run ends on one branch with every ticket resolved, and a PR only if your tracker wanted one.
 
