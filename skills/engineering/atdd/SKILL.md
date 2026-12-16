@@ -7,7 +7,7 @@ description: Acceptance-test-driven development. Use when the user asks for ATDD
 
 ATDD is an outer loop around an **inner skill**, `tld` or `tdd`. The **test author** turns each acceptance criterion into a test, and those tests are committed and seen failing before any code exists. Then the **builder**, always a different agent, writes the code that makes them pass. The **caller** is the session or orchestrator that starts them. The inner skill still says what a good test is. This skill says which tests exist, who writes them and when.
 
-A subagent told it is the test author or the builder reads only its own part and starts no one. Where a part says to ask the user, a subagent has no user: it stops and reports an open question.
+A subagent told it is the test author or the builder skips the caller's part, follows its own and starts no one. Every section after the builder's applies to both roles. Where a part says to ask the user, a subagent has no user: it stops and reports an open question.
 
 ## The caller
 
