@@ -1,6 +1,6 @@
 ---
 name: atdd
-description: Acceptance-test-driven development. Use when the user asks for ATDD, or for the acceptance criteria of a spec or ticket to be turned into acceptance tests before any code is written, or the project's agent instructions (CLAUDE.md, AGENTS.md) ask for ATDD. It runs tld or tdd as its inner loop, so use it instead of either when one of those asks applies. A spec or ticket that only carries acceptance criteria is not such an ask, and neither is adding tests to code that already exists: use tld or tdd for those.
+description: "Acceptance-test-driven development. Use when the user asks for ATDD, or for the acceptance criteria of a spec or ticket to be turned into acceptance tests before any code is written, or the project's agent instructions (CLAUDE.md, AGENTS.md) ask for ATDD. It runs tld or tdd as its inner loop, so use it instead of either when one of those asks applies. A spec or ticket that only carries acceptance criteria is not such an ask, and neither is adding tests to code that already exists: use tld or tdd for those."
 ---
 
 # Acceptance-Test-Driven Development
