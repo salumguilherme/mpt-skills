@@ -20,23 +20,29 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 ## Steps
 
-1. Read the spec and tickets to understand the task graph. Settle the build skill for the whole run: `tdd`, or `tld` when the user or the spec asks for test-last, or the project's agent instructions (`CLAUDE.md`, `AGENTS.md`) say to avoid `tdd`. If it is `tld` and neither the spec nor the tickets name the seams to test at, agree them with the user now: `tld` settles seams before any code is written, and an implementer subagent has no user to ask.
+1. Read the spec and tickets to understand the task graph. Settle the build skill for the whole run: `atdd` when the user, the spec or the project's agent instructions (`CLAUDE.md`, `AGENTS.md`) ask for it, and then settle its inner skill too: `tld` by default, `tdd` only when the user names it. Otherwise `tdd`, or `tld` when the user or the spec asks for test-last, or the agent instructions say to avoid `tdd`. If it is `tld` or `atdd` and neither the spec nor the tickets name the seams to test at, agree them with the user now: both settle seams before any code is written, and a subagent has no user to ask. Under `atdd`, also check now that every ticket carries acceptance criteria with literal expected results. Settle a ticket with none, or a criterion with no expected result, with the user now, for the same reason.
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
+3. Create the integration branch. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 6 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
 
-4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
+4. Only when the build skill is `atdd`: before a ticket's implementer starts, a fresh **acceptance-test subagent** (the test author), started with a fresh context window, works in that ticket's worktree on its branch. Its prompt names its role (test author), the build skill `atdd` and its inner skill, says the seams agreed in the spec, the tickets or step 1 are its confirmed seams, and points to the ticket for the criteria. It calls the Skill tool with "atdd", writes one acceptance test for each of the ticket's criteria and no production code, runs them, sees each fail for the right reason (the behaviour is missing, not the harness broken), commits them on the ticket's branch, and reports the commit, the test files and why each test fails. The ticket's implementer starts only after that report, in the same worktree and branch. Acceptance-test subagents for several frontier tickets may run in the background side by side.
+
+5. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
-   - calls the Skill tool with the build skill from step 1 (`tdd` or `tld`) to build the ticket. Name the skill in its prompt, since it can't see what the user asked for. For `tld`, also tell it that the seams agreed in the spec, the tickets or step 1 are its confirmed seams;
+   - calls the Skill tool with the build skill from step 1 (`tdd`, `tld` or `atdd`) to build the ticket. Name the skill in its prompt, since it can't see what the user asked for. For `tld`, also tell it that the seams agreed in the spec, the tickets or step 1 are its confirmed seams. For `atdd`, its prompt also:
+     - makes it the builder, names the inner skill and says the seams are confirmed;
+     - points to the acceptance tests' commit from step 4;
+     - carries the slice override itself, because the implementer reads the inner skill beside `atdd` and the inner skill says the opposite: its slices are the ticket's acceptance criteria; a slice is done when its acceptance test passes, and that test is the slice's test; it writes an inner test only for behaviour the acceptance test can't reach cheaply (an edge case, a combination, an error path that is slow to set up from the top seam), and that test names the behaviour and why; the inner skill's other rules apply to every test it does write;
+     - says it may not change the acceptance tests: if it thinks one is wrong, it stops and reports that as an open question;
    - merges the integration branch tip into its own branch before reporting done
 
-5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
+6. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**. Under `atdd`, check first that the acceptance test files are unchanged since the test author's commit (`git diff <that commit> <ticket branch> -- <test files>` prints nothing). A branch that changed them goes back, not into the merge. An implementer's open question about a test goes to the user, and any change to an acceptance test is made by a fresh acceptance-test subagent, never by an implementer.
 
-6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
+7. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
 
-7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**, which always calls the Skill tool with the build skill from step 1. Name the skill in its prompt, as in step 4.
+8. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**, which always calls the Skill tool with the build skill from step 1. Name the skill in its prompt, as in step 5. Under `atdd` it works under the same builder rules, and a fix that needs an acceptance test added or changed goes to a fresh acceptance-test subagent first.
 
-8. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+9. If a draft PR exists, rewrite its body (keeping the closing references), comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 
-9. Clean up all **implementer subagent** worktrees.
+10. Clean up all **implementer subagent** worktrees.
