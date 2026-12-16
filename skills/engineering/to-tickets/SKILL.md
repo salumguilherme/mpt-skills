@@ -67,7 +67,7 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 Do NOT close or modify any parent issue.
 
-Acceptance criteria come from the spec's `## Acceptance Criteria`. Each spec criterion goes in exactly one ticket, the one whose slice makes it pass, and none is left out. With no spec (the tickets come from a plan or the conversation), write each criterion as one concrete example: inputs or starting state, action, expected result with literal values. A ticket that makes no spec criterion pass (a prefactor, a step of a wide refactor) says what shows it is done.
+Acceptance criteria come from the spec's `## Acceptance Criteria`. Each spec criterion goes in exactly one ticket, the one whose slice makes it pass, and none is left out. With no spec (the tickets come from a plan or the conversation), write each criterion as one concrete example: inputs or starting state, action, expected result with literal values. Each still gets an id (`AC1`, `AC2`, and so on, unique across the ticket set), so tests can cite it. A ticket that makes no spec criterion pass (a prefactor, a step of a wide refactor) says what shows it is done.
 
 <local-ticket-template>
 

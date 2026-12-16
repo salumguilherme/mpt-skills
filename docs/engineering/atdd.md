@@ -6,7 +6,7 @@ The acceptance tests come from the criteria and are seen failing before any code
 
 ## When to reach for it
 
-Type `/atdd`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it automatically when a task fits: you want the acceptance criteria turned into acceptance tests before any code, you say "ATDD" or "acceptance tests", or your project's `CLAUDE.md` or `AGENTS.md` asks for ATDD.
+Type `/atdd`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it automatically when you ask for ATDD, or for the acceptance criteria of a spec or ticket to be turned into acceptance tests before any code, or when your project's `CLAUDE.md` or `AGENTS.md` asks for ATDD. A spec or ticket that merely carries acceptance criteria is not such an ask, and neither is adding tests to code that already exists: use [tld](https://aihero.dev/skills-tld) or [tdd](https://aihero.dev/skills-tdd) for those.
 
 | Your situation | Where to go |
 | --- | --- |
@@ -22,7 +22,7 @@ Acceptance criteria written as concrete examples with ids, in the form `AC1 (sto
 
 ## The loop: test author, then builder
 
-Each **acceptance criterion** becomes one acceptance test at the highest confirmed seam that can observe it, with the criterion id in the test's name. The **test author** runs the tests and checks each fails for the right reason: the behaviour is missing at the seam, not a broken harness, a wrong import or a setup time-out. A test that passes before any code exists is also wrong, unless the behaviour already exists. The failing tests are committed on their own.
+Each **acceptance criterion** becomes one acceptance test at the highest confirmed seam that can observe it, with the criterion id at the start of the test's name (`AC1: ...`). The **test author** runs the tests and checks each fails for the right reason: the behaviour is missing at the seam, not a broken harness, a wrong import or a setup time-out. A test that passes before any code exists is also wrong, unless the behaviour already exists. The failing tests are committed on their own.
 
 Then the **builder** takes one criterion at a time. Under `atdd` a slice is one criterion, and its acceptance test is the slice's test. The expected values in those tests come from the criteria, never from what the code returns.
 
@@ -34,7 +34,7 @@ An **inner test** is any test written during the build beyond the acceptance tes
 
 **When should I pick `atdd` over `tld` or `tdd`?**
 
-Pick `atdd` when the spec or ticket already has acceptance criteria and you want them proved independently of whoever writes the code. Pick [tld](https://aihero.dev/skills-tld) or [tdd](https://aihero.dev/skills-tdd) on their own when there are no criteria, such as a small fix or a concrete behaviour you are building without a spec. `atdd` runs one of them inside it, so you keep their rules on good tests, mocking and anti-patterns.
+Pick `atdd` when the spec or ticket has acceptance criteria and you ask for them to be proved by tests written first, independently of whoever writes the code. Pick [tld](https://aihero.dev/skills-tld) or [tdd](https://aihero.dev/skills-tdd) on their own when there are no criteria, or you have not asked for acceptance tests first, such as a small fix or a concrete behaviour you are building without a spec. `atdd` runs one of them inside it, so you keep their rules on good tests, mocking and anti-patterns.
 
 **Why can't the builder change an acceptance test?**
 
@@ -47,7 +47,7 @@ Each criterion already has a test at the top seam, so a second test for the same
 ## It's working if
 
 - A commit holds only the failing acceptance tests, and it comes before any production code.
-- Each acceptance test names its criterion id, such as `AC1`, and there is one test per criterion.
+- Each acceptance test's name begins with its criterion id, such as `AC1`, and there is one test per criterion.
 - Each test failed for a reason you can read in its output: the missing behaviour, not a syntax error or a missing import.
 - The test files are identical after the build to what the first commit held.
 - There are few inner tests, and each says what it covers and why an acceptance test can't reach it.
