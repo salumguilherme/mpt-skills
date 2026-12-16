@@ -1,6 +1,6 @@
 ## What it does
 
-`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams (or [tld](https://aihero.dev/skills-tld) when you ask for test-last), typechecks as it goes, runs [code-review](https://aihero.dev/skills-code-review) at the end, and commits to the current branch.
+`implement` builds work that has already been decided. You point it at a [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket), a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), or the plan you just agreed in the conversation, and it writes the code, drives [tdd](https://aihero.dev/skills-tdd) at the seams (or [tld](https://aihero.dev/skills-tld) when you ask for test-last, or [atdd](https://aihero.dev/skills-atdd) when acceptance criteria should drive the build), typechecks as it goes, runs [code-review](https://aihero.dev/skills-code-review) at the end, and commits to the current branch.
 
 It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a commit. That is what separates it from typing "build this" at a fresh [agent](https://www.aihero.dev/ai-coding-dictionary/agent), which often redesigns the work while it builds it.
 
@@ -33,7 +33,15 @@ If the tickets came from [to-tickets](https://aihero.dev/skills-to-tickets), [se
 A run has five steps, in order:
 
 1. Read the ticket and its spec, if it has one, and work out the seams.
-2. Drive [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time. If you ask for test-last, or your `CLAUDE.md` or `AGENTS.md` says to avoid `tdd`, it drives [tld](https://aihero.dev/skills-tld) instead: code a slice, then test it straight after. It loads `tld` before writing any code, because `tld` agrees the seams first.
+2. Choose the build skill, in this order:
+
+   | When | It drives |
+   | --- | --- |
+   | You, the spec or your `CLAUDE.md` or `AGENTS.md` ask for ATDD, or for acceptance tests written from the acceptance criteria before any code | [atdd](https://aihero.dev/skills-atdd), with [tld](https://aihero.dev/skills-tld) inside it by default, or [tdd](https://aihero.dev/skills-tdd) when you name it, at seams it treats as confirmed |
+   | You ask for test-last, or your `CLAUDE.md` or `AGENTS.md` says to avoid `tdd` | [tld](https://aihero.dev/skills-tld): code a slice, then test it straight after |
+   | Neither | [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time |
+
+   It loads the skill before writing any code, because `tld` and `atdd` agree the seams first.
 3. Typecheck often, run single test files as it goes.
 4. Run the full test suite once, at the end.
 5. Run [code-review](https://aihero.dev/skills-code-review), then commit to the current branch.
@@ -75,7 +83,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 ## It's working if
 
 - The session opens by reading the ticket or spec and restating what it will build, rather than asking you what to build.
-- You can see an actual `tdd` Skill tool call in the trace (`tld` if you asked for test-last), not just tests appearing in the diff.
+- You can see an actual `tdd` Skill tool call in the trace (`tld` if you asked for test-last, `atdd` if you asked for acceptance tests first), not just tests appearing in the diff.
 - Typechecks and single test files run repeatedly during the run, and the full suite runs once near the end.
 - The run reaches a commit on your current branch without you prompting it to carry on.
 - The diff is one ticket's worth of change: a vertical slice through every layer, not several tickets swept together.
@@ -88,7 +96,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://aihero.dev/skills-tdd), which it drives internally at each seam (or [tld](https://aihero.dev/skills-tld), when you ask for test-last); and [code-review](https://aihero.dev/skills-code-review), which it runs before committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
+Its neighbours are [to-tickets](https://aihero.dev/skills-to-tickets), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://aihero.dev/skills-tdd), which it drives internally at each seam (or [tld](https://aihero.dev/skills-tld), when you ask for test-last, or [atdd](https://aihero.dev/skills-atdd), when acceptance criteria drive the build); and [code-review](https://aihero.dev/skills-code-review), which it runs before committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
 
 That trust is why [wayfinder](https://aihero.dev/skills-wayfinder) merges onto the chain at [to-spec](https://aihero.dev/skills-to-spec) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out small.
 

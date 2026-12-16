@@ -1,5 +1,11 @@
 # mattpocock-skills
 
+## 1.4.0
+
+### Minor Changes
+
+- New `atdd` skill: acceptance-test-driven development as an outer loop around `tld` or `tdd`. A test author turns each acceptance criterion of the spec or ticket into one acceptance test at the highest confirmed seam, and those tests are committed and seen failing for the right reason before any code exists. Then a builder, always a different agent, builds until they pass, with `tld` (the default) or `tdd` (when you name it) as the inner skill. Under `atdd` a slice is one criterion, and an extra inner test is written only for behaviour the acceptance test can't reach cheaply. The connected skills changed with it: `to-spec` writes an `## Acceptance Criteria` section of concrete examples with ids (`AC1`, `AC2`), `to-tickets` copies each criterion into exactly one ticket, `implement` and `implement-spec` choose `atdd` when you, the spec or your project's agent instructions ask for it (`implement-spec` starts an acceptance-test subagent for each ticket before its implementer), and `code-review`'s Spec axis checks the tests against the criteria.
+
 ## 1.3.2
 
 ### Patch Changes

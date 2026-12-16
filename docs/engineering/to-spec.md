@@ -31,6 +31,8 @@ So the spec does not validate or decide anything. It records what you decided, i
 
 Before it writes anything, `to-spec` sketches the **seams** where the feature will be tested, and checks them with you. It prefers existing seams to new ones, and picks the highest seam it can. The ideal number of seams for a change is one.
 
+The spec also carries an **Acceptance Criteria** section: a plain list of concrete examples, one for each id (`AC1`, `AC2`), each tied to a user story, with literal expected results, observable at those seams. An edge case that belongs to a criterion is listed under it with its expected result, so a test for it has a value to take. Where the conversation settled no value, the criterion says so instead of inventing one. [to-tickets](https://aihero.dev/skills-to-tickets) hands them out to tickets, and [atdd](https://aihero.dev/skills-atdd) turns them into acceptance tests.
+
 Other skills use those agreed seams later. [tdd](https://aihero.dev/skills-tdd) works only at seams you agreed in advance. [code-review](https://aihero.dev/skills-code-review) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
 
 ## Common questions

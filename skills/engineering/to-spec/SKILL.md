@@ -40,6 +40,19 @@ A LONG, numbered list of user stories. Each user story should be in the format o
 
 This list of user stories should be extremely extensive and cover all aspects of the feature.
 
+## Acceptance Criteria
+
+A plain bulleted list, one criterion for each id `AC1`, `AC2`, and so on, so a criterion has one number: its id. Each names the user story it proves by number and is one concrete example: the inputs or starting state, the action, and the expected result.
+
+- Expected results are literal values (the exact output, status, amount or text): tests take their expected values from the spec (these criteria, and any worked example or literal the spec gives), never from the code's output.
+- An edge case that belongs to a criterion and needs no example of its own is listed under that criterion with its expected result, so a test for it has a value to take.
+- Each criterion can be observed at the seams agreed in step 2.
+- Where the conversation settled no value for a criterion, say so in that criterion. Do not invent one.
+
+<acceptance-criteria-example>
+AC1 (story 1): Given a customer whose "Everyday" account holds $120.50, when they open the accounts screen, then it lists "Everyday $120.50".
+</acceptance-criteria-example>
+
 ## Implementation Decisions
 
 A list of implementation decisions that were made. This can include:

@@ -28,7 +28,7 @@ Look for the originating spec, in this order:
 
 1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in the tracker doc.
 2. A path the user passed as an argument.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
+3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature. Acceptance criteria, where there are any, sit in the spec's `## Acceptance Criteria` and in each ticket's own list.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
 
 ### 3. Identify the standards sources
@@ -70,6 +70,7 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 - Both diff commands and the commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding."
+- Only when the spec or its tickets carry acceptance criteria AND the change was built with `atdd` (the user, the spec, the tickets or the commits say so, or the diff adds tests citing criterion ids such as `AC1`), add to the brief: "Also report: (d) every acceptance criterion that has no acceptance test, or more than one, counting a test by the id its name begins with (or the comment on the line above); a test that only mentions an id in its reason is not counted; (e) every acceptance test that asserts something its criterion doesn't say: an expected value that can't be traced to the spec (its criteria, worked examples or literals), or the wording of a Markdown file that no criterion quotes; (f) every other test the diff adds (an inner test) that does not name the behaviour it covers and why the acceptance test can't reach it, or that proves again what an acceptance test already proves. Quote the spec line for each of these findings."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
