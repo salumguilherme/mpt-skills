@@ -41,7 +41,7 @@ A wrong failure is fixed in the test and run again. The test is committed only o
 
 ## An inner test
 
-Written during the build, only because the acceptance test can't reach this cheaply. The comment names the behaviour and the reason, and the name does not begin with a criterion id.
+Before implementing the fallback, run this test and see it fail because the service error escapes. The comment names the behaviour and the reason, and the name does not begin with a criterion id.
 
 ```typescript
 // Inner test: an unavailable discount service leaves the total unchanged (AC1's edge case).

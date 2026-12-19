@@ -26,7 +26,7 @@ You invoke this by typing `/implement-spec`, and the agent won't reach for it on
 Everything lands on one branch. Each implementer:
 
 1. confirms its worktree is based on the integration branch before it starts,
-2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time (or with [tld](https://aihero.dev/skills-tld), code then test, when you or the spec ask for test-last, or with [atdd](https://aihero.dev/skills-atdd) when you, the spec or your `CLAUDE.md` or `AGENTS.md` ask for acceptance tests first). Under `atdd`, a fresh [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) writes and commits each ticket's failing acceptance tests before that ticket's implementer starts. The implementer may not change them, and the merge is held if it did. A ticket that makes no spec criterion pass and says so (a prefactor, a step of a wide refactor) gets no acceptance-test subagent and is built with the inner skill alone,
+2. builds its ticket with [tdd](https://aihero.dev/skills-tdd), red-green one slice at a time (or with [tld](https://aihero.dev/skills-tld), code then test, when you or the spec ask for test-last, or with [atdd](https://aihero.dev/skills-atdd) when you, the spec or your `CLAUDE.md` or `AGENTS.md` ask for acceptance tests first). Under `atdd`, a fresh [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) writes and commits each ticket's failing acceptance tests before that ticket's implementer starts. The implementer may not change them, and the merge is held if it did. A ticket that makes no spec criterion pass and says so (a prefactor, a step of a wide refactor) gets no acceptance-test subagent and is built with `tdd` alone,
 3. merges the integration branch tip into its own branch before reporting done, so landing it is a fast-forward.
 
 The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge. At the end it rewrites the PR body, comments the code review's reports on the PR and marks it ready. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
@@ -53,7 +53,7 @@ It does now, though it didn't at first. Users running the in-progress version no
 
 | Build skill | Picked when |
 | --- | --- |
-| `atdd`, with `tld` inside it by default or `tdd` when you name it | You, the spec or your `CLAUDE.md` or `AGENTS.md` ask for it |
+| `atdd`, with `tdd` inside it | You, the spec or your `CLAUDE.md` or `AGENTS.md` ask for it |
 | `tld` | You or the spec ask for test-last, or your `CLAUDE.md` or `AGENTS.md` says to avoid `tdd` |
 | `tdd` | Neither |
 

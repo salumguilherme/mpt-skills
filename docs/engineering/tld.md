@@ -13,7 +13,7 @@ Type `/tld`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) r
 | You want the code written first, with each slice tested straight after | `tld` |
 | You want the failing test written first | [tdd](https://aihero.dev/skills-tdd) |
 | You have a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) or [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) and want the whole build run for you | [implement](https://aihero.dev/skills-implement) or [implement-spec](https://aihero.dev/skills-implement-spec), which call `tld` instead of `tdd` when you or the spec ask for test-last |
-| You have acceptance criteria and want acceptance tests written and failing before any code | [atdd](https://aihero.dev/skills-atdd), which runs `tld` as its inner loop |
+| You have acceptance criteria and want acceptance tests written and failing before any code | [atdd](https://aihero.dev/skills-atdd), which runs [tdd](https://aihero.dev/skills-tdd) as its inner loop |
 | The question is really the shape of the interface, not the tests | [codebase-design](https://aihero.dev/skills-codebase-design) |
 
 ## Prerequisites
