@@ -14,7 +14,7 @@ Reach for it when there is a concrete behaviour to build, with an input and an o
 | --- | --- |
 | A behaviour with defined inputs and outputs (business logic, a request/response contract, a transformation, validation) | `tdd` |
 | The behaviour isn't pinned down yet | [to-spec](https://aihero.dev/skills-to-spec), which also agrees the test seams before any code is written |
-| You have acceptance criteria and want acceptance tests written and failing before any code | [atdd](https://aihero.dev/skills-atdd), which runs `tdd` as its inner loop when you name it |
+| You have acceptance criteria and want acceptance tests written and failing before any code | [atdd](https://aihero.dev/skills-atdd), which runs `tdd` as its inner loop |
 | The question is really the shape of the interface, not the tests | [codebase-design](https://aihero.dev/skills-codebase-design) |
 | You want the code written first, with each slice tested straight after | [tld](https://aihero.dev/skills-tld) |
 | You have a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) or [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) and want the whole build run for you | [implement](https://aihero.dev/skills-implement), which drives `tdd` per ticket |

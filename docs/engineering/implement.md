@@ -37,7 +37,7 @@ A run has five steps, in order:
 
    | When | It drives |
    | --- | --- |
-   | You, the spec or your `CLAUDE.md` or `AGENTS.md` ask for ATDD, or for acceptance tests written from the acceptance criteria before any code | [atdd](https://aihero.dev/skills-atdd), with [tld](https://aihero.dev/skills-tld) inside it by default, or [tdd](https://aihero.dev/skills-tdd) when you name it, at seams it treats as confirmed |
+   | You, the spec or your `CLAUDE.md` or `AGENTS.md` ask for ATDD, or for acceptance tests written from the acceptance criteria before any code | [atdd](https://aihero.dev/skills-atdd), with [tdd](https://aihero.dev/skills-tdd) at the confirmed seams |
    | You ask for test-last, or your `CLAUDE.md` or `AGENTS.md` says to avoid `tdd` | [tld](https://aihero.dev/skills-tld): code a slice, then test it straight after |
    | Neither | [tdd](https://aihero.dev/skills-tdd) at the pre-agreed seams, one red-green slice at a time |
 

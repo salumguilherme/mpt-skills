@@ -1,5 +1,11 @@
 # mattpocock-skills
 
+## 1.5.0
+
+### Minor Changes
+
+- `atdd` now always runs `tdd` inside it, including through `implement` and `implement-spec`. Builders see each additional test fail before writing the code to pass it.
+
 ## 1.4.0
 
 ### Minor Changes
