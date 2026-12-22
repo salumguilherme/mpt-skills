@@ -15,6 +15,9 @@ _Avoid_: ticket (use only when quoting external systems that call them tickets, 
 **Decision ticket**:
 A `wayfinder` unit: a child **Issue** of a `wayfinder:map` holding a *question* whose resolution is a decision, not a slice of a build to execute. The **decision** qualifier is what keeps it distinct from an implementation ticket; `wayfinder` introduces the term, then uses "ticket".
 
+**Decision record**:
+A markdown file at `.scratch/<feature-slug>/decision-record.md` maintained by `auto-grill` that holds every settled decision, its one-way or two-way door classification, evidence, undo cost, dependencies, human verdicts, and held glossary and ADR drafts until the approval gate opens.
+
 **Triage role**:
 A canonical state-machine label applied to an **Issue** during triage (e.g. `needs-triage`, `ready-for-afk`). Each role maps to a real label string in the **Issue tracker** via `docs/agents/triage-labels.md`.
 

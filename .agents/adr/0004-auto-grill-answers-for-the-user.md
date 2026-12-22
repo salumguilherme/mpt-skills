@@ -1,0 +1,8 @@
+# `auto-grill` answers for the user behind one gate
+
+`auto-grill` runs a hands-off grilling, domain-modeling, spec, and ticket flow in one session, stopping at one human gate for one-way doors before touching the repo or tracker. These choices keep it compatible with the existing skills without duplicating them:
+
+- **`to-spec` and `to-tickets` are model-invoked.** Skills cannot call user-invoked skills, and duplicating their bodies into separate inner skills would add two more skills and docs pages to a catalogue kept small. Narrow descriptions keep autonomous starts bounded, and their seam and quiz checks still stop any unprompted run. If over-triggering appears in testing, extracting their bodies into helper skills is the fallback.
+- **Callee overrides name `"auto-grill"` explicitly.** `grilling`, `domain-modeling`, `to-spec`, and `to-tickets` each carry a single sentence that lets `"auto-grill"` stand in for the user. Direct users and every other caller (including `wayfinder`) keep waiting for the human.
+- **Glossary terms and ADRs are held in `Drafts` until the gate opens.** Writing them live would leave unapproved domain language in the repo if a run stops or a human rejects an assumption. Holding them in the decision record ensures `git status` shows changes only under `.scratch/` before approval and makes rejection clean.
+- **`auto-grill` calls `"grilling"` and `"domain-modeling"` directly.** `grill-with-docs` stays user-invoked and unchanged; `auto-grill` mirrors its one-line delegation (`Call the Skill tool twice, for "grilling" and "domain-modeling"`). Any future change to `grill-with-docs` must be checked against `auto-grill`.

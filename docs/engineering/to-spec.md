@@ -6,7 +6,7 @@ It does not interview you. When you reach for it, the deciding is already done. 
 
 ## When to reach for it
 
-You invoke this by typing `/to-spec`; the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own.
+Type `/to-spec`, or another skill such as [auto-grill](https://aihero.dev/skills-auto-grill) calls it for you. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on an ordinary coding task; autonomous use is bounded to explicit requests or a caller skill's step.
 
 Reach for it when the build is too big for one agent [session](https://www.aihero.dev/ai-coding-dictionary/session) and must be split across several. That is the whole trigger:
 
@@ -29,7 +29,7 @@ So the spec does not validate or decide anything. It records what you decided, i
 
 ## Seams before prose
 
-Before it writes anything, `to-spec` sketches the **seams** where the feature will be tested, and checks them with you. It prefers existing seams to new ones, and picks the highest seam it can. The ideal number of seams for a change is one.
+Before it writes anything, `to-spec` sketches the **seams** where the feature will be tested, and checks them with you. It prefers existing seams to new ones, and picks the highest seam it can. The ideal number of seams for a change is one. When [auto-grill](https://aihero.dev/skills-auto-grill) calls it, the seams in the decision record are already confirmed, and any missing decision stops before publishing and hands back to the gate.
 
 The spec also carries an **Acceptance Criteria** section: a plain list of concrete examples, one for each id (`AC1`, `AC2`), each tied to a user story, with literal expected results, observable at those seams. An edge case that belongs to a criterion is listed under it with its expected result, so a test for it has a value to take. Where the conversation settled no value, the criterion says so instead of inventing one. [to-tickets](https://aihero.dev/skills-to-tickets) hands them out to tickets, and [atdd](https://aihero.dev/skills-atdd) turns them into acceptance tests.
 
