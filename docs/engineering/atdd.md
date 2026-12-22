@@ -1,24 +1,24 @@
 ## What it does
 
-`atdd` builds a feature from its acceptance criteria: each criterion of the spec or ticket becomes one acceptance test, those tests are committed and seen failing for the right reason, and only then does anyone write code. It always runs [tdd](https://aihero.dev/skills-tdd) as its **inner loop**. `tdd` says what a good test is. `atdd` says which tests exist, who writes them and when.
+`atdd` builds a feature from its acceptance criteria: each criterion of the spec or ticket becomes one acceptance test, those tests are committed and seen failing for the right reason, and only then does anyone write code. It always runs [tdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd.md) as its **inner loop**. `tdd` says what a good test is. `atdd` says which tests exist, who writes them and when.
 
-The acceptance tests come from the criteria and are seen failing before any code exists, and the agent that writes them is never the agent that makes them pass. A test author writes and commits the tests, then a separate builder, in a fresh [context window](https://www.aihero.dev/ai-coding-dictionary/context-window), builds until they go green. The builder cannot change, delete, skip or weaken an acceptance test: if it thinks one is wrong, it stops and reports it as an open question.
+The acceptance tests come from the criteria and are seen failing before any code exists, and the agent that writes them is never the agent that makes them pass. A test author writes and commits the tests, then a separate builder, in a fresh context window, builds until they go green. The builder cannot change, delete, skip or weaken an acceptance test: if it thinks one is wrong, it stops and reports it as an open question.
 
 ## When to reach for it
 
-Type `/atdd`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it automatically when you ask for ATDD, or for the acceptance criteria of a spec or ticket to be turned into acceptance tests before any code, or when your project's `CLAUDE.md` or `AGENTS.md` asks for ATDD. A spec or ticket that merely carries acceptance criteria is not such an ask, and neither is adding tests to code that already exists: use [tld](https://aihero.dev/skills-tld) or [tdd](https://aihero.dev/skills-tdd) for those.
+Type `/atdd`, or the agent reaches for it automatically when you ask for ATDD, or for the acceptance criteria of a spec or ticket to be turned into acceptance tests before any code, or when your project's `CLAUDE.md` or `AGENTS.md` asks for ATDD. A spec or ticket that merely carries acceptance criteria is not such an ask, and neither is adding tests to code that already exists: use [tld](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tld.md) or [tdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd.md) for those.
 
 | Your situation | Where to go |
 | --- | --- |
 | The spec or ticket has acceptance criteria and you want each one proved by a test written first, by a different agent | `atdd` |
-| No acceptance criteria, and you want the code written first with each slice tested after | [tld](https://aihero.dev/skills-tld) |
-| No acceptance criteria, and you want the failing test to drive the design | [tdd](https://aihero.dev/skills-tdd) |
-| You want one ticket built end to end in this session | [implement](https://aihero.dev/skills-implement), which drives `atdd` when you, the spec or your project's agent instructions ask for it |
-| You want the whole [spec](https://www.aihero.dev/ai-coding-dictionary/spec) built across its tickets in one run | [implement-spec](https://aihero.dev/skills-implement-spec), which starts an acceptance-test [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) for each ticket before its implementer |
+| No acceptance criteria, and you want the code written first with each slice tested after | [tld](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tld.md) |
+| No acceptance criteria, and you want the failing test to drive the design | [tdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd.md) |
+| You want one ticket built end to end in this session | [implement](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/implement.md), which drives `atdd` when you, the spec or your project's agent instructions ask for it |
+| You want the whole spec built across its tickets in one run | [implement-spec](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/implement-spec.md), which starts an acceptance-test subagent for each ticket before its implementer |
 
 ## Prerequisites
 
-Acceptance criteria written as concrete examples with ids, in the form `AC1 (story 3): Given <inputs>, when <action>, then <expected result>.` [to-spec](https://aihero.dev/skills-to-spec) writes them, and [to-tickets](https://aihero.dev/skills-to-tickets) copies each one into exactly one ticket. If there are none, or a criterion has no literal expected result, `atdd` asks you rather than inventing one.
+Acceptance criteria written as concrete examples with ids, in the form `AC1 (story 3): Given <inputs>, when <action>, then <expected result>.` [to-spec](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-spec.md) writes them, and [to-tickets](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-tickets.md) copies each one into exactly one ticket. If there are none, or a criterion has no literal expected result, `atdd` asks you rather than inventing one.
 
 ## The loop: test author, then builder
 
@@ -34,7 +34,7 @@ An **inner test** is any test written during the build beyond the acceptance tes
 
 **When should I pick `atdd` over `tld` or `tdd`?**
 
-Pick `atdd` when the spec or ticket has acceptance criteria and you ask for them to be proved by tests written first, independently of whoever writes the code. Pick [tld](https://aihero.dev/skills-tld) or [tdd](https://aihero.dev/skills-tdd) on their own when there are no criteria, or you have not asked for acceptance tests first, such as a small fix or a concrete behaviour you are building without a spec. `atdd` follows `tdd`’s rules on good tests, mocking and anti-patterns.
+Pick `atdd` when the spec or ticket has acceptance criteria and you ask for them to be proved by tests written first, independently of whoever writes the code. Pick [tld](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tld.md) or [tdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd.md) on their own when there are no criteria, or you have not asked for acceptance tests first, such as a small fix or a concrete behaviour you are building without a spec. `atdd` follows `tdd`’s rules on good tests, mocking and anti-patterns.
 
 **Why can't the builder change an acceptance test?**
 
@@ -60,4 +60,4 @@ Each criterion already has a test at the top seam, so a second test for the same
 grill-with-docs → to-spec → to-tickets → implement → code-review
 ```
 
-It sits between the tickets and the review. [to-spec](https://aihero.dev/skills-to-spec) and [to-tickets](https://aihero.dev/skills-to-tickets) supply the criteria it needs, [implement](https://aihero.dev/skills-implement) and [implement-spec](https://aihero.dev/skills-implement-spec) drive it when you, the spec or your project's agent instructions ask for it, and [code-review](https://aihero.dev/skills-code-review) checks the tests against the criteria afterwards. When you are unsure which skill fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+It sits between the tickets and the review. [to-spec](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-spec.md) and [to-tickets](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-tickets.md) supply the criteria it needs, [implement](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/implement.md) and [implement-spec](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/implement-spec.md) drive it when you, the spec or your project's agent instructions ask for it, and [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md) checks the tests against the criteria afterwards. When you are unsure which skill fits, [ask-matt](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/ask-matt.md) routes you.

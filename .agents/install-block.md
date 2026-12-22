@@ -17,7 +17,7 @@ Claude Code installs from its official marketplace, `claude-plugins-official`. E
 | Gemini CLI    | `gemini skills install` (copies) | No. A Gemini extension would need a flat `skills/<name>/` layout |
 | Everyone else | skills.sh                        | No. Run `npx skills update`, and re-run `add` for new skills     |
 
-Sources (2026-10-08): Codex `core-plugins/src/manager.rs`; Copilot [cli-config-dir-reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference); VS Code `pluginAutoUpdate.ts`; Gemini `skillLoader.ts`.
+Sources (2026-10-08): Codex `core-plugins/src/manager.rs`; Copilot cli-config-dir-reference; VS Code `pluginAutoUpdate.ts`; Gemini `skillLoader.ts`.
 
 Nobody has run Auggie, Droid, Qwen or Goose against this repo, so they stay on skills.sh until someone does.
 
@@ -100,7 +100,7 @@ When the installer asks which skills to take, include `setup-matt-pocock-skills`
 
 </canonical-block>
 
-Use the single-skill form wherever one skill is named on its own. `docs/` pages don't use this block, because ai-hero renders the install widget above the page body. See [writing-docs.md](./writing-docs.md).
+Use the single-skill form wherever one skill is named on its own. `docs/` pages don't use this block, so that the wording has one home. See [writing-docs.md](./writing-docs.md).
 
 <canonical-block name="skills-sh-one-skill">
 

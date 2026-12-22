@@ -1,26 +1,26 @@
 ## What it does
 
-`auto-grill` takes a plan and runs the whole [grill-with-docs](https://aihero.dev/skills-grill-with-docs) interview on it, answering each question itself from your code, glossary, ADRs and history. Then it shows you the decisions that need a person and, once you have ruled on them, publishes a [spec](https://www.aihero.dev/ai-coding-dictionary/spec) and its [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket).
+`auto-grill` takes a plan and runs the whole [grill-with-docs](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/grill-with-docs.md) interview on it, answering each question itself from your code, glossary, ADRs and history. Then it shows you the decisions that need a person and, once you have ruled on them, publishes a spec and its tickets.
 
 It settles only what is cheap to undo. Everything else waits for you, however long that takes, and until you answer it changes nothing outside `.scratch/`.
 
 ## When to reach for it
 
-You invoke this by typing `/auto-grill <plan>`, and the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own. The person who typed it is the person who approves.
+You invoke this by typing `/auto-grill <plan>`, and the agent won't reach for it on its own. The person who typed it is the person who approves.
 
 | What you want | Reach for |
 | --- | --- |
 | To answer one packet of decisions instead of every round | `auto-grill` |
-| To think the plan through yourself, question by question | [grill-with-docs](https://aihero.dev/skills-grill-with-docs) |
-| To plan an effort too big for one [session](https://www.aihero.dev/ai-coding-dictionary/session) | [wayfinder](https://aihero.dev/skills-wayfinder) |
+| To think the plan through yourself, question by question | [grill-with-docs](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/grill-with-docs.md) |
+| To plan an effort too big for one session | [wayfinder](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/wayfinder.md) |
 
 ## Prerequisites
 
-It publishes to your issue tracker, so run [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) first. It also calls [grilling](https://aihero.dev/skills-grilling), [domain-modeling](https://aihero.dev/skills-domain-modeling), [codebase-design](https://aihero.dev/skills-codebase-design), [writing-for-agents](https://aihero.dev/skills-writing-for-agents), [to-spec](https://aihero.dev/skills-to-spec) and [to-tickets](https://aihero.dev/skills-to-tickets), so install the whole set.
+It publishes to your issue tracker, so run [setup-matt-pocock-skills](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/setup-matt-pocock-skills.md) first. It also calls [grilling](https://github.com/salumguilherme/mpt-skills/blob/main/docs/productivity/grilling.md), [domain-modeling](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/domain-modeling.md), [codebase-design](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/codebase-design.md), [writing-for-agents](https://github.com/salumguilherme/mpt-skills/blob/main/docs/productivity/writing-for-agents.md), [to-spec](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-spec.md) and [to-tickets](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-tickets.md), so install the whole set.
 
 ## One-way and two-way doors
 
-Every decision is a **door**. You can walk back through a two-way door cheaply, so the agent settles it. You can't through a **one-way door**: stored data, anything read outside the repo, a vendor, access or money, a promise already made, or an undo bigger than one ticket. For those the agent makes a working assumption, carries on, and brings it to you. When it is unsure, it treats the door as one-way. A [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) that hasn't seen its calls reads the rest a second time.
+Every decision is a **door**. You can walk back through a two-way door cheaply, so the agent settles it. You can't through a **one-way door**: stored data, anything read outside the repo, a vendor, access or money, a promise already made, or an undo bigger than one ticket. For those the agent makes a working assumption, carries on, and brings it to you. When it is unsure, it treats the door as one-way. A sub-agent that hasn't seen its calls reads the rest a second time.
 
 ## The gate
 
@@ -44,7 +44,7 @@ After the gate it suggests improvements to how it calls doors. Those you accept 
 ## Common questions
 
 **Isn't an agent answering its own grilling exactly what `grilling` forbids?**
-Yes, everywhere else. What comes out of the rounds is the agent's opinion, which is why the decisions that are expensive to reverse wait for yours. If the questions themselves are what you need, use [grill-with-docs](https://aihero.dev/skills-grill-with-docs).
+Yes, everywhere else. What comes out of the rounds is the agent's opinion, which is why the decisions that are expensive to reverse wait for yours. If the questions themselves are what you need, use [grill-with-docs](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/grill-with-docs.md).
 
 **Can I approve everything up front?**
 No. An approval counts only for a decision you have been shown.
@@ -67,4 +67,4 @@ It is an instruction, not a lock, so check the packet and the published spec as 
 auto-grill (grill, spec, tickets) → implement → code-review → retro
 ```
 
-Its closest neighbour is [grill-with-docs](https://aihero.dev/skills-grill-with-docs), the same interview with you in it. When you're unsure which fits, [ask-matt](https://aihero.dev/skills-ask-matt) routes you.
+Its closest neighbour is [grill-with-docs](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/grill-with-docs.md), the same interview with you in it. When you're unsure which fits, [ask-matt](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/ask-matt.md) routes you.

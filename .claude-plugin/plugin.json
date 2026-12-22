@@ -4,9 +4,9 @@
   "description": "Matt Pocock's agent skills for real engineering: grilling, spec/ticket flows, TDD, TLD, code review, domain modelling and more. Plug-and-play, not vibe coding. Forked",
   "author": {
     "name": "Matt Pocock & Gui",
-    "url": "https://fivecreative.com.au"
+    "url": "https://github.com/salumguilherme/mpt-skills"
   },
-  "homepage": "https://fivecreative.com.au",
+  "homepage": "https://github.com/salumguilherme/mpt-skills",
   "repository": "https://github.com/salumguilherme/mpt-skills",
   "license": "MIT",
   "keywords": [
