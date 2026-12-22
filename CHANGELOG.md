@@ -1,5 +1,14 @@
 # mattpocock-skills
 
+## 1.6.1
+
+### Patch Changes
+
+- `auto-grill` settles exact names, message shapes and error replies before it shows you the packet, so fewer runs come back with another question after you approve. A new route's error codes no longer go to you when they follow the ones your repo already uses.
+- `auto-grill` checks that every waiting one-way door has its own question in the packet, and after a rejection the next packet lists everything still waiting.
+- `auto-grill` records each step after the gate as it finishes, reads your testing docs before it reviews the seams, and checks the spec against the record one decision at a time.
+- `auto-grill` ends its report with the next command to run.
+
 ## 1.6.0
 
 ### Minor Changes

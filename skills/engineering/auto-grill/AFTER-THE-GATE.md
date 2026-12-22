@@ -1,6 +1,6 @@
 # After the gate
 
-A record that was at `State: publishing`, or holds anything under `Published`, starts at [Resuming a stopped publish](#resuming-a-stopped-publish). Otherwise set `State: approved` and work through these in order.
+A record that was at `State: publishing`, or holds anything under `Published`, starts at [Resuming a stopped publish](#resuming-a-stopped-publish). Otherwise set `State: approved`, add the `After the gate` list to the record ([RECORD-FORMAT.md](RECORD-FORMAT.md)) and work through these in order. Fill in each line of the list as its step finishes. A step whose line is empty has not happened, and the next one waits for it.
 
 ## 1. Write the drafts
 
@@ -24,15 +24,15 @@ For the rules already in the file:
 - A rule whose evidence path no longer exists: propose retiring it.
 - A lesson that overlaps a rule rewrites that rule.
 
-Say plainly when an improvement means asking less: "I would stop asking you about X." Present them numbered, then carry on with the next step. Write to `docs/agents/one-way-doors.md` only what the human accepts, retirements included, in the wording they accept. The file is theirs to edit, and this skill reads it itself, so `AGENTS.md` needs no pointer to it.
+Say plainly when an improvement means asking less: "I would stop asking you about X." Present them numbered, or say "none", then carry on with the next step in the same turn. Write to `docs/agents/one-way-doors.md` only what the human accepts, retirements included, in the wording they accept. The file is theirs to edit, and this skill reads it itself, so `AGENTS.md` needs no pointer to it.
 
 ## 3. Review the seams
 
-Call the Skill tool with "codebase-design". Prefer an existing seam, take the highest, use as few as possible, and check that every acceptance criterion can be observed there. Record the result in the seam decision. A seam that is a one-way door is [a new door](#a-new-door-or-decision).
+Call the Skill tool with "codebase-design", and read whatever the repo says about testing (its docs, agent instructions and test configuration). Prefer an existing seam, take the highest, use as few as possible, and check that every acceptance criterion can be observed there. Record the result in the seam decision. A seam that is a one-way door is [a new door](#a-new-door-or-decision).
 
 ## 4. Publish the spec
 
-Set `State: publishing`. Call the Skill tool with "to-spec". Check the spec against the record: every decision present, values unchanged. Correct any difference, and add the spec link to `Published`.
+The look back and seams lines are filled in before this step starts. Set `State: publishing`. Call the Skill tool with "to-spec". Then go through the record one decision at a time and find each in the spec, with every path, name, format and number unchanged. Correct any difference, and add the spec link to `Published`.
 
 ## 5. Publish the tickets
 
@@ -40,7 +40,7 @@ Call the Skill tool with "to-tickets". As well as its own questions, each ticket
 
 ## 6. Report
 
-Report the links, the decisions made alone and any improvement still unanswered. Where the session showed a wider problem with the environment than door reasoning, suggest `/retro`. Set `State: closed`.
+Report the links, the decisions made alone and any improvement still unanswered. Where the session showed a wider problem with the environment than door reasoning, suggest `/retro`. Set `State: closed`. End with the exact next step, with the real path or link filled in: "Run `/clear`, then `/implement-spec <the spec's path or link>`."
 
 ## A new door or decision
 

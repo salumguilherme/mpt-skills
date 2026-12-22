@@ -30,7 +30,7 @@ The session always stops at one packet, even when nothing in it is one-way. Repl
 | --- | --- |
 | `approve D2`, or `approve all` | The assumption stands |
 | `change D7: <your answer>` | Your answer replaces it, and whatever rested on it is checked again |
-| `reject D7: <why>` | The question is grilled again with your reason, and comes back to you |
+| `reject D7: <why>` | The question is grilled again with your reason, and comes back to you with everything still waiting |
 | Nothing | It keeps waiting |
 
 The packet also lists what was decided without you, and you can take any of it over.
@@ -39,7 +39,7 @@ The packet also lists what was decided without you, and you can take any of it o
 
 Everything lives in `.scratch/<feature>/decision-record.md`: each question, answer, its evidence, what it rests on and your verdict. Glossary terms and ADRs are drafted there and reach the repo only after you approve. If a session stops midway, run `/auto-grill` again on the same plan to resume it.
 
-After the gate it suggests improvements to how it calls doors. Those you accept go to `docs/agents/one-way-doors.md` in your repo, and later sessions follow them.
+After the gate it suggests improvements to how it calls doors. Those you accept go to `docs/agents/one-way-doors.md` in your repo, and later sessions follow them. The last line of its report is the next command to run: `/clear`, then `/implement-spec` with the spec's path.
 
 ## Common questions
 
@@ -48,6 +48,9 @@ Yes, everywhere else. What comes out of the rounds is the agent's opinion, which
 
 **Can I approve everything up front?**
 No. An approval counts only for a decision you have been shown.
+
+**Why did it come back with another packet after I approved everything?**
+Writing the spec or tickets turned up a one-way decision you hadn't seen. Files already written stay, and it carries on from the same step once you answer.
 
 **Can the gate be bypassed?**
 It is an instruction, not a lock, so check the packet and the published spec as you would any agent's work.

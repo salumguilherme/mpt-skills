@@ -28,9 +28,18 @@ Verdict: waiting | approved r<revision> | changed r<revision> | rejected r<revis
 
 ## Packet
 <the packet last shown, word for word>
+
+## After the gate
+- Drafts: <files written, or "none">
+- Look back: <improvements proposed, or "none">
+- Seams: <the seam confirmed, and the testing docs read>
+- Spec: <decisions checked against it, as "D1 to D<n>">
+- Tickets: <count>
+- Report: <done>
 ```
 
 - Every one-way door carries a `Verdict` line from the start, at `waiting`. A two-way door has the same fields without it.
+- `After the gate` is added when the gate opens. Each line stays empty until its step is done.
 - The revision goes up when the answer, or anything it rests on, changes. A verdict counts only for the revision it names.
 
 ## Packet
