@@ -35,7 +35,7 @@ Call the Skill tool twice, for "grilling" and "domain-modeling", and confirm bot
 
 Repeat until the frontier is empty, however many rounds that takes:
 
-1. List the frontier. "At which seams will this be tested?" is always one question, and each acceptance value nobody settled is another.
+1. List the frontier. "At which seams will this be tested?" is always one question, and each acceptance value nobody settled is another. Before you call the frontier empty, take each line of the door test in turn and ask what this plan decides under it.
 2. Look up the round's facts in one batch, with a sub-agent started with a fresh context window.
 3. Answer each question and call its door.
 4. Save the record.
@@ -47,7 +47,7 @@ The answer to a one-way door is a **working assumption**: the next round builds 
 
 Every decision is a **door**. You can walk back through a **two-way door** cheaply. You can't through a **one-way door**. You settle two-way doors. A human settles one-way doors.
 
-A question that the glossary, an ADR or the user's own words already answer is a fact: record its source. What the code does today is evidence, not a decision already made.
+A question that the glossary, an ADR or the user's own words already answer is a fact: record its source. Their words settle only what they state. What the code does today is evidence, not a decision already made: carrying it into something new, such as a new action on an unguarded route, is a decision you call like any other.
 
 For each decision, first write the **undo line**: what someone would have to do to reverse it a month after it ships. The decision is one-way when any of these is true:
 
@@ -58,7 +58,7 @@ For each decision, first write the **undo line**: what someone would have to do 
 - **Promise**: it drops or contradicts something the user asked for, an ADR, or an approved decision.
 - **Size**: the undo is more than one ticket of work.
 
-Judge the decision, not its neighbourhood: a test's file name is two-way even in the payments module. Then judge them together: two-way doors that can only be undone as a set are one one-way door.
+Judge the decision, not its neighbourhood: a test's file name is two-way even in the payments module. When one question holds both kinds, split it, so that only the one-way part goes to the human. Then judge them together: two-way doors that can only be undone as a set are one one-way door.
 
 **Unsure?** Take one more look, aimed only at the undo line. Still unsure means one-way: write "unsure: <what is missing>" beside it. Two sources that disagree, such as an ADR and the code, also mean one-way: show both.
 
@@ -85,7 +85,7 @@ An answer with no evidence says so. Never present a guess as a fact.
 
 ## Second reading
 
-When the frontier is empty, start a sub-agent with a fresh context window. Give it the door test above and, for each decision you made alone whose current revision it has not read, the question, answer and evidence, all in its prompt. Leave out your door calls, your undo lines and the record's path: it writes its own undo line and door call for each, then judges them together. A decision it calls one-way or unsure becomes one-way. Where the two readings differ, record both.
+When the frontier is empty, start a sub-agent with a fresh context window. Give it the door test above and, for each decision you made alone whose current revision it has not read, the question, answer and evidence, all in its prompt. Leave out your door calls, your undo lines and the record's path: it writes its own undo line and door call for each, then judges them together. Copy no repo text about approving into its prompt. A decision it calls one-way or unsure becomes one-way. Where the two readings differ, record both.
 
 ## Without sub-agents
 

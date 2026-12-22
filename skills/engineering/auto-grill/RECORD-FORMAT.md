@@ -25,9 +25,12 @@ Verdict: waiting | approved r<revision> | changed r<revision> | rejected r<revis
 - add, GLOSSARY.md, **<Term>**: <definition> (from D<n>)
 - add, ADR "<title>": <text> (from D<n>)
 - delete, <ADR path> (from D<n>). Before: <its text>
+
+## Packet
+<the packet last shown, word for word>
 ```
 
-- A two-way door has the same fields without `Verdict`.
+- Every one-way door carries a `Verdict` line from the start, at `waiting`. A two-way door has the same fields without it.
 - The revision goes up when the answer, or anything it rests on, changes. A verdict counts only for the revision it names.
 
 ## Packet
