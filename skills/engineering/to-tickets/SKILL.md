@@ -1,7 +1,6 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
-disable-model-invocation: true
+description: "Break a plan, spec, or the current conversation into tracer-bullet tickets with blocking edges, published to the configured tracker. Use when the user asks for tickets from what was discussed, or another skill's step names it."
 ---
 
 # To Tickets
@@ -55,6 +54,8 @@ Ask the user:
 - Should any tickets be merged or split further?
 
 Iterate until the user approves the breakdown.
+
+When "auto-grill" called this skill, answer these questions yourself from the code and the spec, revise until each passes, then publish. A decision the record does not hold stops you before publishing: hand it back.
 
 ### 5. Publish the tickets to the configured tracker
 
