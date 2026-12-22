@@ -1,5 +1,13 @@
 # mattpocock-skills
 
+## 1.6.0
+
+### Minor Changes
+
+- New `auto-grill` skill: a `grill-with-docs` session that answers itself. It settles the decisions that are cheap to undo, makes a working assumption on each one-way door, and stops until you have approved, changed or rejected every one of those. Then it writes the glossary terms and ADRs, and publishes the spec and tickets. Until you approve, nothing changes outside `.scratch/`.
+- `to-spec` and `to-tickets` are now model-invoked, so another skill can call them. Typing them works as before.
+- `to-spec` now waits for your answer on the test seams before it writes the spec. It often published first and asked afterwards.
+
 ## 1.5.0
 
 ### Minor Changes

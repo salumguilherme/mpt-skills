@@ -6,7 +6,7 @@ Every ticket is a **tracer bullet**: a narrow but complete path through every la
 
 ## When to reach for it
 
-You invoke this by typing `/to-tickets`. The [agent](https://www.aihero.dev/ai-coding-dictionary/agent) won't reach for it on its own.
+Type `/to-tickets`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it when you ask for tickets from what you discussed. It waits for you to approve the breakdown, unless [auto-grill](https://aihero.dev/skills-auto-grill) called it: that skill checks the breakdown itself.
 
 | Where you are | What to run |
 | --- | --- |
