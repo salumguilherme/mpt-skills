@@ -16,7 +16,7 @@
 
 ## Wisdom (Communities)
 
-- [r/weightroom](https://reddit.com/r/weightroom)
+- [r/weightroom](https://example.com)
   High-signal subreddit, moderated against bro-science. Use for: programme critique, plateau troubleshooting.
 - Local: Tuesday strength class at {gym name}
   Use for: real-time coaching feedback on lifts.

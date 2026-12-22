@@ -207,7 +207,7 @@ banner "Stripe setup"
 # ── Example stage: replace with your real steps ───────────────────────────
 stage "Stripe: API keys"
 say "We'll grab your Stripe test keys and store them for local dev + CI."
-open_url "https://dashboard.stripe.com/test/apikeys"
+open_url "https://dashboard.example.com/test/apikeys"
 step "On the API keys page, copy the Publishable key (starts pk_test_)."
 ask STRIPE_PUBLISHABLE_KEY "Paste the publishable key:"
 step "Click 'Reveal test key' on the Secret key row, then copy it."
