@@ -11,9 +11,9 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one. Then list the acceptance criteria you will write, and mark each one whose expected result the conversation did not settle.
 
-Ask the user whether these seams match their expectations, and end your turn. This is the one question you ask. Write nothing until they answer.
+Ask the user whether these seams match their expectations and, in the same message, for each marked value you may not choose yourself (the Acceptance Criteria rule says which). End your turn. This is the one turn in which you ask. Write nothing until they answer.
 
 When "auto-grill" called this skill, the seams in its decision record are confirmed: state them and go on. A decision the record does not hold stops you before publishing: hand it back.
 
@@ -50,7 +50,7 @@ A plain bulleted list, one criterion for each id `AC1`, `AC2`, and so on, so a c
 - Each criterion can be observed at the seams agreed in step 2.
 - Every criterion carries a literal expected result before you publish. Where the conversation settled none:
   - A wording or other literal that only its test reads (undoing it is one string and its test): choose it, and list it under Further Notes as "chosen here" so the user can change it.
-  - Anything else (the name of a route, field, column or event, an amount, who may do what): ask the user for it in the same turn as the seams question. When "auto-grill" called this skill, hand it back as a decision the record does not hold.
+  - Anything else (the name of a route, field, column or event, an amount, who may do what): step 2 asked the user for it, so use their answer. When "auto-grill" called this skill, hand it back as a decision the record does not hold.
 
 <acceptance-criteria-example>
 AC1 (story 1): Given a customer whose "Everyday" account holds $120.50, when they open the accounts screen, then it lists "Everyday $120.50".
