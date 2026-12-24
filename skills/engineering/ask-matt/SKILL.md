@@ -35,7 +35,7 @@ The route most work travels. You have an idea and want it built.
 
 4. **`/retro`** closes the loop. After a build, and especially one that went sideways, it looks back over the session and suggests changes to the agent's **environment**, not the code: navigation pointers, automated checks, the coding standards `/code-review` enforces, steering files, tooling. Mechanical mistakes become deterministic checks; judgement calls become coding standards. The next build then starts from a better environment.
 
-**`/auto-grill`** is the hands-off way through steps 1 to 3 as far as the tickets. It answers the grilling itself, stops once for you to rule on every one-way door, then publishes the spec and tickets. Reach for it when you'd rather approve one packet of decisions than answer each round; stay with `/grill-with-docs` when thinking the plan through is the point.
+**`/auto-grill`** is the hands-off way through steps 1 to 3 as far as the tickets. It answers the grilling itself, stops once for you to rule on every one-way door, then publishes the spec and tickets and stops. Always route the build to a new session after `/auto-grill`. Reach for it when you'd rather approve one packet of decisions than answer each round; stay with `/grill-with-docs` when thinking the plan through is the point.
 
 ### Context hygiene
 

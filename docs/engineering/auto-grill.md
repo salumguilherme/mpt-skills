@@ -1,6 +1,6 @@
 ## What it does
 
-`auto-grill` takes a plan and runs the whole [grill-with-docs](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/grill-with-docs.md) interview on it, answering each question itself from your code, glossary, ADRs and history. Then it shows you the decisions that need a person and, once you have ruled on them, publishes a spec and its tickets.
+`auto-grill` takes a plan and runs the whole [grill-with-docs](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/grill-with-docs.md) interview on it, answering each question itself from your code, glossary, ADRs and history. Then it shows you the decisions that need a person and, once you have ruled on them, publishes a spec and its tickets. The grill ends there. Implementation starts in a separate session.
 
 It settles only what is cheap to undo. Everything else waits for you, however long that takes, and until you answer it changes nothing outside `.scratch/`.
 
@@ -39,9 +39,12 @@ The packet also lists what was decided without you, and you can take any of it o
 
 Everything lives in `.scratch/<feature>/decision-record.md`: each question, answer, its evidence, what it rests on and your verdict. Glossary terms and ADRs are drafted there and reach the repo only after you approve. If a session stops midway, run `/auto-grill` again on the same plan to resume it.
 
-After the gate it suggests improvements to how it calls doors. Those you accept go to `docs/agents/one-way-doors.md` in your repo, and later sessions follow them. The last line of its report is the next command to run: `/clear`, then `/implement-spec` with the spec's path.
+After the gate it suggests improvements to how it calls doors. Those you accept go to `docs/agents/one-way-doors.md` in your repo, and later sessions follow them.
 
 ## Common questions
+
+**Does approving the packet start the build?**
+No. Once the spec and tickets are published, open a new session in the same repo and paste the [implement-spec](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/implement-spec.md) command from the report.
 
 **Isn't an agent answering its own grilling exactly what `grilling` forbids?**
 Yes, everywhere else. What comes out of the rounds is the agent's opinion, which is why the decisions that are expensive to reverse wait for yours. If the questions themselves are what you need, use [grill-with-docs](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/grill-with-docs.md).
@@ -61,13 +64,15 @@ It is an instruction, not a lock, so check the packet and the published spec as 
 - The packet gives evidence for each assumption and says what is redone if you say no.
 - It doesn't ask you about names, file layout or anything the code already answers.
 - The spec holds every decision in the record, with the same values.
+- The report ends with `/implement-spec` and the actual spec path or link. No ticket work has started.
 
 ## Where it fits
 
 `auto-grill` is a hands-off **chain step** that stands in for the first three of the main flow:
 
 ```txt
-auto-grill (grill, spec, tickets) → implement → code-review → retro
+Session 1   auto-grill (grill, spec, tickets)
+Session 2   implement-spec → code-review → retro
 ```
 
 Its closest neighbour is [grill-with-docs](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/grill-with-docs.md), the same interview with you in it. When you're unsure which fits, [ask-matt](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/ask-matt.md) routes you.

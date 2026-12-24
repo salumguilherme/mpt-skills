@@ -40,7 +40,9 @@ Call the Skill tool with "to-tickets". As well as its own questions, each ticket
 
 ## 6. Report
 
-Report the links, the decisions made alone and any improvement still unanswered. Where the session showed a wider problem with the environment than door reasoning, suggest `/retro`. Set `State: closed`. End with the exact next step, with the real path or link filled in: "Run `/clear`, then `/implement-spec <the spec's path or link>`."
+Report the links, the decisions made alone and any improvement still unanswered. Where the session showed a wider problem with the environment than door reasoning, suggest `/retro`. Set `State: closed`. End the report with the following line, substituting the published spec’s actual path or link. Then stop without running the command.
+
+> In a new session, run `/implement-spec <spec path or link>`.
 
 ## A new door or decision
 
