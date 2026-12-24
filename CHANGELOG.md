@@ -1,5 +1,16 @@
 # mattpocock-skills
 
+## 1.6.4
+
+### Patch Changes
+
+- `implement-spec` no longer asks about seams in a `tdd` run. Where the spec and tickets name none, the implementer picks them, and a new test reviewer subagent audits each ticket's seams and tests before it is merged. After three reviews without an approval, you decide.
+- `implement-spec` runs the full test suite and the typecheck on the integration branch before the closing review, and again after a review fix.
+- `implement-spec` starts a blocked ticket once its blockers are merged into the integration branch, even if the tracker still shows them open.
+- `implement-spec` no longer rejects a correct `atdd` branch when tickets share a test file or you approved a test correction, and its check on the review fix covers every ticket's acceptance tests. The check needs git 2.38 or later.
+- `implement-spec` gives `code-review` its starting commit and spec, so the closing review doesn't stop to ask you.
+- `implement-spec` pushes after every merge when there is a PR, checks that the PR holds everything before marking it ready, and resolves the tickets a PR can't close.
+
 ## 1.6.3
 
 ### Patch Changes
