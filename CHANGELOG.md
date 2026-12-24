@@ -1,5 +1,12 @@
 # mattpocock-skills
 
+## 1.6.3
+
+### Patch Changes
+
+- `to-spec` gives every acceptance criterion and edge case a literal expected result before it publishes. It chooses UI copy, and status codes and error messages that follow the ones your repo already uses. Each is marked "(chosen here)" in the criterion, so the mark reaches the tickets, and is listed in the spec's Further Notes and in its report.
+- `to-spec` asks you for any other missing value together with the seams question, and asks again only for values still missing. It publishes nothing until they are settled. When `auto-grill` called it, it hands the decision back instead.
+
 ## 1.6.2
 
 ### Patch Changes
