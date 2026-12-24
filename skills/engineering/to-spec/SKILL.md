@@ -48,7 +48,9 @@ A plain bulleted list, one criterion for each id `AC1`, `AC2`, and so on, so a c
 - Expected results are literal values (the exact output, status, amount or text): tests take their expected values from the spec (these criteria, and any worked example or literal the spec gives), never from the code's output.
 - An edge case that belongs to a criterion and needs no example of its own is listed under that criterion with its expected result, so a test for it has a value to take.
 - Each criterion can be observed at the seams agreed in step 2.
-- Where the conversation settled no value for a criterion, say so in that criterion. Do not invent one.
+- Every criterion carries a literal expected result before you publish. Where the conversation settled none:
+  - A wording or other literal that only its test reads (undoing it is one string and its test): choose it, and list it under Further Notes as "chosen here" so the user can change it.
+  - Anything else (the name of a route, field, column or event, an amount, who may do what): ask the user for it in the same turn as the seams question. When "auto-grill" called this skill, hand it back as a decision the record does not hold.
 
 <acceptance-criteria-example>
 AC1 (story 1): Given a customer whose "Everyday" account holds $120.50, when they open the accounts screen, then it lists "Everyday $120.50".

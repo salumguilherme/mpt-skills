@@ -1,5 +1,11 @@
 # mattpocock-skills
 
+## 1.6.3
+
+### Patch Changes
+
+- `to-spec` gives every acceptance criterion a literal expected result before it publishes. It chooses a wording that only a test reads and lists it under Further Notes as "chosen here". It asks you for any other missing value together with the seams question, or hands it back when `auto-grill` called it.
+
 ## 1.6.2
 
 ### Patch Changes

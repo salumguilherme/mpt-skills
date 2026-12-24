@@ -25,13 +25,13 @@ Reach for it when the build is too big for one agent session and must be split a
 
 The spec exists because context windows end. You settled many things while grilling: the shape of the solution, the choices you argued through, and what you deliberately refused. All of that is in one conversation that you are about to clear. The spec keeps it.
 
-So the spec does not validate or decide anything. It records what you decided, in your project's own vocabulary, so a fresh session can pick up the work without you explaining it again. If the spec states something you never said, that is a defect.
+So the spec does not validate or decide anything. It records what you decided, in your project's own vocabulary, so a fresh session can pick up the work without you explaining it again. If the spec states something you never said, that is a defect. The one exception is a small literal marked "chosen here" (see below).
 
 ## Seams before prose
 
 Before it writes anything, `to-spec` sketches the **seams** where the feature will be tested, and checks them with you, then waits for your answer. (When [auto-grill](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/auto-grill.md) called it, you approved the seams there.) It prefers existing seams to new ones, and picks the highest seam it can. The ideal number of seams for a change is one.
 
-The spec also carries an **Acceptance Criteria** section: a plain list of concrete examples, one for each id (`AC1`, `AC2`), each tied to a user story, with literal expected results, observable at those seams. An edge case that belongs to a criterion is listed under it with its expected result, so a test for it has a value to take. Where the conversation settled no value, the criterion says so instead of inventing one. [to-tickets](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-tickets.md) hands them out to tickets, and [atdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/atdd.md) turns them into acceptance tests.
+The spec also carries an **Acceptance Criteria** section: a plain list of concrete examples, one for each id (`AC1`, `AC2`), each tied to a user story, with literal expected results, observable at those seams. An edge case that belongs to a criterion is listed under it with its expected result, so a test for it has a value to take. Every criterion has its value before the spec is published. Where the conversation settled none, `to-spec` picks a wording or other literal that only its test reads, and lists it under Further Notes as "chosen here" so you can change it. It asks you for anything else (the name of a route or field, an amount, who may do what) together with the seams question. When auto-grill called it, it hands that decision back instead. [to-tickets](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-tickets.md) hands them out to tickets, and [atdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/atdd.md) turns them into acceptance tests.
 
 Other skills use those agreed seams later. [tdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd.md) works only at seams you agreed in advance. [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
 
@@ -69,7 +69,7 @@ A tracker issue may not return a very large spec in full, and there is no local 
 - It starts writing instead of asking you a new round of questions.
 - It shows you the seams before it writes, and proposes as few as it can.
 - It uses your project's nouns, not generic product-management boilerplate.
-- You remember making every decision in it. It invented nothing to fill a section.
+- You remember making every decision in it, apart from the small literals listed under Further Notes as "chosen here".
 - The out-of-scope section lists real things. The things you refused are usually the most useful lines on the page.
 
 ## Where it fits
