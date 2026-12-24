@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 A grilling session that answers itself. Every answer goes in one file, the **decision record** (`.scratch/<feature-slug>/decision-record.md`, laid out in [RECORD-FORMAT.md](RECORD-FORMAT.md)), and a human rules on the decisions that are expensive to undo.
 
+**Stop after publishing the spec and tickets and reporting back.** Implementation belongs in a separate session. Never start the build yourself or delegate it to a sub-agent during the grill.
+
 ## Preflight
 
 Ask anything these raise now, while the person is here.
@@ -93,7 +95,7 @@ If the harness has none, do the fact lookups and the second reading in this sess
 
 ## The gate
 
-An empty frontier ends the questions, not the session. The session is complete when every one-way door in the record has a human verdict of approved or changed for its current revision. Until then, change nothing outside `.scratch/`.
+An empty frontier ends the questions, not the session. The gate opens when every one-way door in the record has a human verdict of approved or changed for its current revision. Until then, change nothing outside `.scratch/`.
 
 Whatever the second reading says, the packet goes out next. Set `State: awaiting approval` and write the packet in the record ([RECORD-FORMAT.md](RECORD-FORMAT.md)). Then list every one-way door at `waiting` and check that each has its own numbered question, adding any that is missing. Show the packet and end your turn. With no one-way doors the packet still goes out, and the gate opens on the person's go-ahead. If this working copy will be thrown away, say the record goes with it, give its path, and leave committing it to them.
 

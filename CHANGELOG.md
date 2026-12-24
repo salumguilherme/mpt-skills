@@ -1,5 +1,12 @@
 # mattpocock-skills
 
+## 1.6.2
+
+### Patch Changes
+
+- `auto-grill` stops after publishing the spec and tickets. Its report gives you the `implement-spec` command to run in a new session.
+- Added a plugin icon and a README with setup instructions, a worked example and a guide to all 30 skills.
+
 ## 1.6.1
 
 ### Patch Changes
