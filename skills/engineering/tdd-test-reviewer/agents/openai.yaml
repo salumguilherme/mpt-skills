@@ -1,0 +1,3 @@
+interface:
+  display_name: "TDD Test Reviewer"
+  short_description: "Audit test seams, red failures and coverage independently"

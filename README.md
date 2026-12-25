@@ -1,6 +1,6 @@
 # <img src="./.claude-plugin/icon.png" width="48" height="48" alt=""> MPT Skills
 
-A collection of 30 skills for coding agents, forked from Matt Pocock’s skills. Use them to turn a rough idea into a spec, split it into tickets, build and review the change, or pick up a single task like diagnosing an intermittent bug.
+A collection of 31 skills for coding agents, forked from Matt Pocock’s skills. Use them to turn a rough idea into a spec, split it into tickets, build and review the change, or pick up a single task like diagnosing an intermittent bug.
 
 [Install](#install) · [Try a feature](#try-a-feature) · [User-invoked skills](#user-invoked) · [Model-invoked skills](#model-invoked)
 
@@ -141,7 +141,8 @@ Your agent can choose these skills when they fit the task. You can also invoke t
 | [to-tickets](./skills/engineering/to-tickets/SKILL.md) | Split a plan into end-to-end tickets and identify what blocks each one. |
 | [diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md) | Reproduce a failure, isolate the cause and add a regression test. |
 | [atdd](./skills/engineering/atdd/SKILL.md) | Have one agent write failing acceptance tests and another make them pass. |
-| [tdd](./skills/engineering/tdd/SKILL.md) | Write a failing test, make it pass and refactor one behaviour at a time. |
+| [tdd](./skills/engineering/tdd/SKILL.md) | Write a failing test and make it pass one behaviour at a time. |
+| [tdd-test-reviewer](./skills/engineering/tdd-test-reviewer/SKILL.md) | Audit test seams, red failures and coverage independently. |
 | [tld](./skills/engineering/tld/SKILL.md) | Implement each behaviour and test it before moving to the next. |
 | [code-review](./skills/engineering/code-review/SKILL.md) | Check a diff against both the spec and the repo’s coding standards. |
 | [pr](./skills/engineering/pr/SKILL.md) | Draft a pull request with before-and-after evidence and a risk assessment. |

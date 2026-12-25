@@ -37,3 +37,15 @@ When the shape of that interface is itself in question (how deep the module is, 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+
+## Independent test review
+
+The outermost build caller owns review. For standalone `tdd` that is the current session. Under `atdd` the caller owns both reviews. Under `implement-spec` the orchestrator owns every ticket and fix. A delegated author or builder reports evidence to its caller and starts no reviewer. A reference lookup alone starts no review.
+
+- Review committed acceptance reds after the author reports and before the builder starts. Review any corrected acceptance tests before resuming the builder.
+- Review all new or changed TDD tests, including inner and regression tests, after the build and before merging or declaring standalone work complete. Include tests from later fixes. Keep acceptance tests at their approved baseline.
+- Record the reviewed test revision, scope, evidence and verdict. Reuse approval for the same tests and requirements. Review only changed or newly added tests when a revision changes. Skip empty sets and test-last work.
+
+For each review start a fresh independent subagent with a fresh context window. Give it pointers to the requirements, seams, worktree, exact test revision, files and diffs, red evidence, implementation if present and project tolerances. Tell it to call the Skill tool with "tdd-test-reviewer", stay read-only and return its report. If independent review is unavailable or the report is invalid, hold the work and ask the user for a decision. Never count self-review as approval.
+
+Only `APPROVE` clears the review. For `REQUEST_CHANGES` or `BLOCK`, send findings to the test author for acceptance tests and the implementer for other tests. Resolve open decisions with the user. Require fresh evidence and a fresh reviewer after corrections. After three non-approvals on the same branch or standalone build, stop and give the user the findings to decide. Record any explicit user decision separately from reviewer approval.
