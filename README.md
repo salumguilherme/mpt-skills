@@ -79,7 +79,21 @@ When the installer asks which skills to take, include `setup-matt-pocock-skills`
 
 </details>
 
-## Switch traced test reviews on or off
+## Phoenix reporting for build agents
+
+The [worker launcher](./scripts/mpt-review/mpt-run) and [review command](./scripts/mpt-review/mpt-review) run from this checkout.
+Installing the plugin alone does not activate reporting.
+
+Set `git config --local mpt.phoenix true` in a project to trace workers
+and add shared fields to reviews. Linked worktrees share this setting.
+With the key unset, ordinary workers run without tracing and an explicit
+`mpt-review` invocation still requests a traced review. Setting the key
+to `false` suppresses worker tracing and stops traced reviews before launch.
+
+See the [project guide](./scripts/mpt-review/PHASE-1.md) for direct CLI
+and Herdr examples, execution IDs, receipts and recovery.
+
+### Set up traced test reviews
 
 [`mpt-review`](./scripts/mpt-review/mpt-review) runs the named
 [tdd-test-reviewer](./skills/engineering/tdd-test-reviewer/SKILL.md) and verifies
@@ -128,7 +142,7 @@ gate. Stop on missing evidence, a failed command or an unverified trace.
 
 **Switch off for one project** by removing its traced review instruction if
 the project allows it. Direct reviews have no verified result span.
-**Switch off globally** by removing only the command link after updating any
+**Remove the shared reviewer shortcut** by unlinking it after updating any
 projects that require it. Those projects will otherwise stop at review.
 
 ```sh

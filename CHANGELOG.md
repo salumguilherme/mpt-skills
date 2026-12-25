@@ -1,5 +1,13 @@
 # mattpocock-skills
 
+## 1.9.0
+
+### Minor Changes
+
+- Add `mpt-run` for fresh Claude Code and Codex workers. Enable Phoenix reporting per Git repository, including linked worktrees.
+- Add `mpt-review` for named test reviews. It verifies the result against the native worker span before returning approval.
+- Correlate workers and reviews by run, ticket, job and attempt. Local receipts guard against launching the same execution twice.
+
 ## 1.8.0
 
 ### Minor Changes

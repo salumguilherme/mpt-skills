@@ -1,4 +1,4 @@
-#!/usr/bin/env -S python3 -I
+#!/usr/bin/env -S python3 -I -B
 import argparse
 import json
 import os
@@ -7,6 +7,11 @@ import re
 import subprocess
 import sys
 import time
+from contextlib import nullcontext
+
+# Isolated mode omits the script directory. Only load siblings of this command.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from execution import Execution, enabled
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -134,22 +139,24 @@ def lookup(path, select):
         time.sleep(1)
 
 
-def publish(project, parent, attributes):
+def publish(project, parent, attributes, result_name=RESULT):
     request = ExportTraceServiceRequest()
     resource = request.resource_spans.add()
     resource.resource.attributes.add(key="openinference.project.name").value.string_value = project
     scope = resource.scope_spans.add()
     scope.scope.name = "mpt-review"
-    span = scope.spans.add(name=RESULT, kind=1, start_time_unix_nano=time.time_ns())
+    span = scope.spans.add(name=result_name, kind=1, start_time_unix_nano=time.time_ns())
     span.trace_id = bytes.fromhex(parent["context"]["trace_id"])
     span.parent_span_id = bytes.fromhex(parent["context"]["span_id"])
     span.span_id = os.urandom(8)
-    span.status.code = 1 if attributes["reviewer.completed"] else 2
+    span.status.code = 1 if attributes.get("agent.completed", attributes.get("reviewer.completed")) else 2
     span.attributes.add(key="openinference.span.kind").value.string_value = "AGENT"
     for key, value in attributes.items():
         attr = span.attributes.add(key=key).value
         if isinstance(value, bool):
             attr.bool_value = value
+        elif isinstance(value, int):
+            attr.int_value = value
         else:
             attr.string_value = value
     span.end_time_unix_nano = time.time_ns()
@@ -184,11 +191,11 @@ def skill_version():
     return version
 
 
-def verify(row, parent, attributes, span_id):
+def verify(row, parent, attributes, span_id, result_name=RESULT):
     if row["context"] != {"trace_id": parent["context"]["trace_id"], "span_id": span_id}:
         raise ValueError("Wrong result span")
-    status = "OK" if attributes["reviewer.completed"] else "ERROR"
-    if row["name"] != RESULT or row["parent_id"] != parent["context"]["span_id"] or row["status_code"] != status:
+    status = "OK" if attributes.get("agent.completed", attributes.get("reviewer.completed")) else "ERROR"
+    if row["name"] != result_name or row["parent_id"] != parent["context"]["span_id"] or row["status_code"] != status:
         raise ValueError("Unexpected result span metadata")
     actual = row["attributes"]
     if row["span_kind"] != "AGENT":
@@ -225,7 +232,21 @@ def review_cli():
              "**Refactor-phase notes**: <notes or none>\n"
              "For APPROVE write none for both blocking findings and missing test cases.\n"
              "Evidence pointers:\n" + evidence)
+    # This command already opts in to reviewer-only tracing. Extra fields are local opt-in.
+    context = (Execution(args.harness, NAME, version, args.stage, revision, args.criterion)
+               if enabled(review=True) else nullcontext())
+    with context as execution:
+        return dispatch(args, brief, revision, version, execution)
+
+
+def dispatch(args, brief, revision, version, execution):
+    if execution:
+        default_model = "sonnet" if args.harness == "claude" else "gpt-6.1-sol"
+        execution.fields.update({"agent.requested_model": args.model or default_model,
+                                 "agent.requested_effort": "medium"})
     identity = run(args.harness, args.model, brief)
+    if execution:
+        execution.record("returned", session=identity)
     project = PROJECT[args.harness]
     project_id, = (p["id"] for p in get("/v1/projects?limit=100") if p["name"] == project)
     path = f"/v1/projects/{project_id}/spans?"
@@ -241,15 +262,22 @@ def review_cli():
         print(error, file=sys.stderr)
         decision = "INCOMPLETE"
     attributes = fields(args.harness, version, args.stage, args.criterion, revision, decision)
+    if execution:
+        attributes.update(execution.result(parent, decision, decision != "INCOMPLETE"))
     span_id = publish(project, parent, attributes)
+    if execution:
+        execution.record("published", span_id=span_id)
     row = lookup(path + urlencode({"span_id": span_id}),
                  lambda rows: next((s for s in rows if s["context"]["span_id"] == span_id), None))
     verify(row, parent, attributes, span_id)
-    print(f"{BASE}/projects/{project_id}/traces/{parent['context']['trace_id']}")
+    url = f"{BASE}/projects/{project_id}/traces/{parent['context']['trace_id']}"
+    print(url)
     if decision == "INCOMPLETE":
         raise ValueError("Incomplete reviewer report or failed review")
     if clean_revision("HEAD") != revision or skill_version() != version:
         raise ValueError("Revision or reviewer version changed during readback")
+    if execution:
+        execution.record("verified", span_id=span_id, url=url)
     print(report)
     return CODES[decision]
 
@@ -257,6 +285,9 @@ def review_cli():
 def main():
     try:
         return review_cli()
+    except subprocess.CalledProcessError as error:
+        print(f"mpt-review: child process exited {error.returncode}", file=sys.stderr)
+        return 1
     except Exception as error:
         print(f"mpt-review: {error}", file=sys.stderr)
         return 1
