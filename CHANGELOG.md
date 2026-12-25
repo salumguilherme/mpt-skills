@@ -1,5 +1,12 @@
 # mattpocock-skills
 
+## 1.7.0
+
+### Minor Changes
+
+- Add `tdd-test-reviewer` v1.0.0 as a standalone skill. A fresh reviewer checks failing acceptance tests before implementation and reviews new or changed TDD tests before completion or merge, including tests added during fixes.
+- Share the review across `implement`, `implement-spec`, `atdd` and `tdd` so each test revision gets one review. Test-last work keeps its existing flow.
+
 ## 1.6.4
 
 ### Patch Changes

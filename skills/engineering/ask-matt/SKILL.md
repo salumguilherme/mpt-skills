@@ -31,6 +31,8 @@ The route most work travels. You have an idea and want it built.
 
    Reach for **`/atdd`** when the spec or ticket has acceptance criteria and you want each one turned into an acceptance test first, committed and seen failing before any code exists, then built by a different agent using `/tdd`. `/implement` and `/implement-spec` drive it when you, the spec or your `CLAUDE.md` or `AGENTS.md` ask for it.
 
+   Reach for **`/tdd-test-reviewer`** to audit proposed tests and seams independently. The build caller uses it before the ATDD builder starts and before completing TDD work with new or changed tests, including inner and fix tests. Test-last work skips it.
+
    When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
 
 4. **`/retro`** closes the loop. After a build, and especially one that went sideways, it looks back over the session and suggests changes to the agent's **environment**, not the code: navigation pointers, automated checks, the coding standards `/code-review` enforces, steering files, tooling. Mechanical mistakes become deterministic checks; judgement calls become coding standards. The next build then starts from a better environment.

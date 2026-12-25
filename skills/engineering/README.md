@@ -27,7 +27,8 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[to-spec](./to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker.
 - **[to-tickets](./to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, whether as text in a local file or as native blocking links on a real tracker.
 - **[research](./research/SKILL.md)**: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
-- **[tdd](./tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
+- **[tdd](./tdd/SKILL.md)**: Test-driven development with a red-green loop. Builds features or fixes bugs one vertical slice at a time.
+- **[tdd-test-reviewer](./tdd-test-reviewer/SKILL.md)**: Audit proposed tests, seams and red failures independently against the requirements.
 - **[tld](./tld/SKILL.md)**: Test-last development with an implement-then-test loop. Builds features or fixes bugs one vertical slice at a time, covering each slice with a test before the next begins.
 - **[atdd](./atdd/SKILL.md)**: Acceptance-test-driven development with `tdd` as its inner loop. A test author turns each acceptance criterion into a failing test before any code exists, then a different agent builds until they pass.
 - **[domain-modeling](./domain-modeling/SKILL.md)**: Actively build and sharpen a project's domain model by challenging terms, stress-testing with scenarios, and updating `GLOSSARY.md` and ADRs inline.

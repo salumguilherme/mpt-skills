@@ -14,8 +14,9 @@ A subagent told it is the test author or the builder skips the caller's part, fo
 1. Settle the **acceptance criteria**, each one concrete example with literal expected results: `AC1 (story 3): Given <inputs or starting state>, when <action>, then <expected result>.` If there are none, or one has no expected result, do not invent it: ask the user. A requirement that no criterion covers gets the same treatment: name it and ask, do not build it unasked.
 2. Confirm the **seams**. Where they are not yet confirmed, call the Skill tool with "tdd" and settle them with the user as its seams section describes, before any test is written. A criterion that cannot be observed at any confirmed seam stops the run: ask the user.
 3. Start the test author with a fresh context window. Give it its role, the criteria and the confirmed seams.
-4. Take the test author's open questions to the user. Then start the builder with a fresh context window: its role, the confirmed seams and the test author's commit id.
-5. One session: the session is the caller and starts only the test author, then is the builder itself, from the committed tests. An orchestrator starts both and tells each its role.
+4. Take the test author's open questions to the user. If you have not loaded `tdd` yet, call the Skill tool with "tdd" for its independent review rules. Follow them here. Start a fresh independent reviewer in a fresh context window and tell it to call the Skill tool with "tdd-test-reviewer" on the committed reds. Return changes to the author. Only after clearance start the builder with a fresh context window, its role, confirmed seams and the approved commit id.
+5. In one session the caller can build from the reviewed tests itself. An orchestrator starts both roles and tells each its role.
+6. Before completion, use the same independent review for any inner or fix tests. The caller owns both reviews and follows `tdd` for retries, escalation and reuse. Under `implement-spec` the orchestrator owns them.
 
 ## Running tdd under atdd
 
@@ -26,15 +27,17 @@ The test author and the builder each call the Skill tool with "tdd" first, and r
 1. Call the Skill tool with "tdd", as above.
 2. Write one acceptance test for each criterion, and no production code. A criterion with no expected result, or one that can't be observed at a confirmed seam, gets no test: report it as an open question.
 3. Run them. Each must fail for the right reason.
-4. Commit the acceptance tests on their own, before any code.
-5. Report the commit, the test files, why each test fails and any open question. Stop.
+4. Commit the acceptance tests on their own, before any new implementation work.
+5. Report the commit, the test files, why each test fails and any open question. Stop. If the caller returns findings, correct only the requested tests, repeat the red checks and commit the revision for review.
+
+For a late addition or correction, limit step 2 to the requested tests. For step 3 apply the slice override’s red rule to each new or changed test. Run it against the intact implementation first. If it passes, break the relevant behaviour temporarily in a disposable isolated copy of the exact revision including the test edits. Capture the failure at the seam, restore the implementation and verify the test passes again. Keep the working branch untouched by the experiment. If isolation is unavailable, stop and report the missing evidence. Commit only the test revision and report the red evidence. Carry forward evidence and approval for unchanged tests.
 
 ## The builder
 
 1. Call the Skill tool with "tdd", as above.
 2. Confirm the test author's commit is on your branch.
-3. Build one criterion at a time from the committed tests, under the slice override below, and commit your own work.
-4. Done when every acceptance test passes and `git diff <the test author's commit> -- <the test files>` prints nothing. Never change, delete, skip or weaken an acceptance test: if one looks wrong, stop and report an open question.
+3. Keep inner tests in separate files outside all protected acceptance test files. Build one criterion at a time from the committed tests, under the slice override below, and commit your own work.
+4. Report inner test files, red evidence and the implementation diff to the caller. Your build is ready for review when every acceptance test passes and `git diff <the test author's commit> -- <the test files>` prints nothing. Never change, delete, skip or weaken an acceptance test: if one looks wrong, stop and report an open question.
 
 ## Failing for the right reason
 

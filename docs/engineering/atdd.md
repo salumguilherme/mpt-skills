@@ -24,11 +24,13 @@ Acceptance criteria written as concrete examples with ids, in the form `AC1 (sto
 
 Each **acceptance criterion** becomes one acceptance test at the highest confirmed seam that can observe it, with the criterion id at the start of the test's name (`AC1: ...`). The **test author** runs the tests and checks each fails for the right reason: the behaviour is missing at the seam, not a broken harness, a wrong import or a setup time-out. A test that passes before any code exists is also wrong, unless the behaviour already exists. The failing tests are committed on their own.
 
+Before the builder starts, the caller uses [tdd-test-reviewer](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd-test-reviewer.md) to check the committed reds independently. The author corrects any problems and a fresh reviewer checks the revision.
+
 Then the **builder** takes one criterion at a time. Under `atdd` a slice is one criterion, and its acceptance test is the slice's test. The expected values in those tests come from the criteria, never from what the code returns.
 
 ## Inner tests are the exception
 
-An **inner test** is any test written during the build beyond the acceptance tests. The builder writes one only for behaviour the acceptance test can't reach cheaply: an edge case, a combination, an error path that is slow to set up from the top seam. The builder watches each inner test fail before writing the code to pass it. Each says what it covers and why the acceptance test can't reach it. A suite built this way is mostly acceptance tests, with a few inner tests where the top seam is too far away.
+An **inner test** is any test written during the build beyond the acceptance tests. The builder writes one only for behaviour the acceptance test can't reach cheaply: an edge case, a combination, an error path that is slow to set up from the top seam. The builder watches each inner test fail before writing the code to pass it. Each says what it covers and why the acceptance test can't reach it. Before completion, the caller has new or changed inner tests reviewed independently. A suite built this way is mostly acceptance tests, with a few inner tests where the top seam is too far away.
 
 ## Common questions
 
@@ -49,7 +51,7 @@ Each criterion already has a test at the top seam, so a second test for the same
 - A commit holds only the failing acceptance tests, and it comes before any production code.
 - Each acceptance test's name begins with its criterion id, such as `AC1`, and there is one test per criterion.
 - Each test failed for a reason you can read in its output: the missing behaviour, not a syntax error or a missing import.
-- The test files are identical after the build to what the first commit held.
+- The test files are identical after the build to the approved acceptance baseline.
 - There are few inner tests, and each says what it covers and why an acceptance test can't reach it.
 
 ## Where it fits

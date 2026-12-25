@@ -18,7 +18,7 @@ Where the work currently lives decides whether this is the right skill:
 | Only in the conversation you just had, and it's still small | `/implement` right there, in the same window |
 | Not written down anywhere yet | [grill-with-docs](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/grill-with-docs.md), or [grill-me](https://github.com/salumguilherme/mpt-skills/blob/main/docs/productivity/grill-me.md) if there's no codebase |
 | One concrete behaviour you want test-first, with no spec | [tdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd.md) directly |
-| Already built, and you want it checked | [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md) directly |
+| Already built, and you want the whole diff checked | [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md) directly |
 
 The same-session case is worth naming because the skill's own first line doesn't cover it. `SKILL.md` says "the spec or tickets", which pushes the model to look for a file that doesn't exist. If the plan lives only in the thread, say so when you invoke it.
 
@@ -44,7 +44,9 @@ A run has five steps, in order:
    It loads the skill before writing any code, because `tld` and `atdd` agree the seams first.
 3. Typecheck often, run single test files as it goes.
 4. Run the full test suite once, at the end.
-5. Run [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md), then commit to the current branch.
+5. Commit to the current branch, run [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md) and commit any fixes on top.
+
+During a test-first build, [tdd-test-reviewer](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd-test-reviewer.md) checks committed acceptance reds before the builder starts and new or changed TDD tests before completion. That includes tests added in fixes. The build skill owns review so the same test revision gets one approval.
 
 One run covers one ticket. The tickets [to-tickets](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-tickets.md) produces are tracer-bullet vertical slices sized to fit a single fresh context window, so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each run needs only its ticket and the spec, so you can discard the previous ticket's context.
 
@@ -58,7 +60,7 @@ The "pre-agreed" part matters, and it is also the skill's weakest point. Nothing
 
 **It finished, but my ticket is still open and the acceptance criteria are still unchecked.**
 
-Correct, and expected. `implement` has no completion step. It ends at the commit and never touches the work item. This is the same on GitHub Issues and on the local markdown tracker, so it is not a tracker integration problem. It also does not act on the findings `code-review` produced, and does not tick the `- [ ]` boxes on the originating issue. Close the ticket and reconcile the criteria yourself. This matters most on a dependency chain, because `to-tickets` defines the frontier as tickets whose blockers are all closed. If nothing gets closed, nothing ever becomes visibly unblocked.
+Correct, and expected. `implement` has no completion step. It ends at the commit and never touches the work item. This is the same on GitHub Issues and on the local markdown tracker, so it is not a tracker integration problem. It commits fixes from `code-review` and leaves you to tick the `- [ ]` boxes on the originating issue. Close the ticket and reconcile the criteria yourself. This matters most on a dependency chain, because `to-tickets` defines the frontier as tickets whose blockers are all closed. If nothing gets closed, nothing ever becomes visibly unblocked.
 
 **Can I point it at all my tickets at once, or run several in parallel?**
 
@@ -70,7 +72,7 @@ Not built in. It commits straight to the current branch. Several people find thi
 
 **Can I keep the review out of the run?**
 
-Yes. Some people do not want it there, because an agent reviewing the code it just wrote is biased toward its own solution. Running [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md) in a fresh session against a fixed point is a valid alternative. The same bias is why that skill runs its two axes in separate sub-agents.
+You can request a separate code review. Independent test review still applies to test-first builds. Running [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md) in a fresh session against a fixed point is a valid alternative. The same bias is why that skill runs its two axes in separate sub-agents.
 
 **One ticket burned 150k tokens. Am I using it wrong?**
 
@@ -96,7 +98,7 @@ The agent resolved `#2` against another numbered list in context, such as a todo
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-Its neighbours are [to-tickets](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-tickets.md), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd.md), which it drives internally at each seam (or [tld](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tld.md), when you ask for test-last, or [atdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/atdd.md), when acceptance criteria drive the build); and [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md), which it runs before committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
+Its neighbours are [to-tickets](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-tickets.md), which produces the tickets it consumes and declares the blocking edges that decide their order; [tdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd.md), which it drives internally at each seam (or [tld](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tld.md), when you ask for test-last, or [atdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/atdd.md), when acceptance criteria drive the build); and [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md), which it runs after committing. It sits downstream of the planning skills and trusts them. It does not re-validate the shape of what it was handed, so a badly-structured map or a horizontally-layered ticket gets built as written.
 
 That trust is why [wayfinder](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/wayfinder.md) merges onto the chain at [to-spec](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-spec.md) rather than looping its map straight into `implement`. Go straight to `implement` from a map only when the effort turned out small.
 

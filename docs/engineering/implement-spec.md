@@ -30,7 +30,9 @@ Everything lands on one branch. Each implementer:
 2. builds its ticket with [tdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd.md), red-green one slice at a time (or with [tld](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tld.md), code then test, when you or the spec ask for test-last, or with [atdd](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/atdd.md) when you, the spec or your `CLAUDE.md` or `AGENTS.md` ask for acceptance tests first). Under `atdd`, a fresh subagent writes and commits each ticket's failing acceptance tests before that ticket's implementer starts. The implementer may not change them, and the merge is held if it did. A ticket that makes no spec criterion pass and says so (a prefactor, a step of a wide refactor) gets no acceptance-test subagent and is built with `tdd` alone,
 3. merges the integration branch tip into its own branch before reporting done, so landing it is a fast-forward.
 
-Before a branch lands, the orchestrator has it checked. In a `tdd` run, a fresh **test reviewer** audits the ticket's seams and tests and answers `APPROVE`, `REQUEST_CHANGES` or `BLOCK`. Anything but `APPROVE` goes back to the implementer, and after a third review without one, you decide. In an `atdd` run, the acceptance tests must match the test author's latest commit, leaving out what other tickets added.
+The orchestrator owns [tdd-test-reviewer](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd-test-reviewer.md) for every ticket and fix. A fresh reviewer checks committed acceptance reds before the builder starts. The author handles any corrections. Before merging, the reviewer checks new or changed TDD tests, including inner and regression tests. The implementer handles those corrections. Unchanged tests keep their approval. Acceptance tests must still match the author's latest approved commit, leaving out what other tickets added.
+
+Only `APPROVE` clears the review. After three non-approvals on a branch, or if independent review is unavailable, you decide. Test-last runs skip this review.
 
 Once every ticket has landed, a subagent runs the full test suite and the typecheck on the integration branch, then `code-review` runs once. If the review leads to a fix, the full run happens again.
 
@@ -85,7 +87,7 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 - Several implementers are running at once whenever the graph allows, not one after another.
 - A ticket starts as soon as its last blocker lands on the integration branch, not when the whole run ends.
 - Every ticket's trace shows `tdd` running, with a failing test before the code (or `tld`, with each slice's test straight after its code, when test-last was asked for, or `atdd`, with a ticket's failing acceptance tests committed before its implementer starts, when acceptance tests first were asked for).
-- In a `tdd` run, every ticket has an `APPROVE` from a test reviewer, or your decision, before it lands.
+- Each new or changed TDD test has an `APPROVE` or your explicit decision before it lands.
 - The full test suite and the typecheck pass on the integration branch before the run ends.
 - Merges into the integration branch are fast-forwards, not conflict resolutions.
 - The run ends on one branch with every ticket resolved, and a PR only if your tracker wanted one.
