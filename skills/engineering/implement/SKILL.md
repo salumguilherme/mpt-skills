@@ -14,7 +14,7 @@ Choose the build skill, checking in this order, and call the Skill tool with it 
 - `tld` when the user or the spec asks for test-last, or the agent instructions say to avoid tdd: it agrees the seams first.
 - Otherwise `tdd` where possible, at pre-agreed seams.
 
-For `atdd` or `tdd`, apply the chosen build skill’s independent review rules in this session. For each required review tell the fresh reviewer to call the Skill tool with "tdd-test-reviewer". Follow its clearance rules before committing completed work. Reapply them to new or changed tests in fixes. Do not repeat a review of an unchanged test revision. For `tld` skip this review.
+For `atdd` or `tdd`, apply the chosen build skill’s independent review rules in this session. For each required review, spawn the named `tdd-test-reviewer` agent in a fresh independent context when available. Only if the named agent is unavailable, start a fresh independent subagent and tell it to call the Skill tool with "tdd-test-reviewer". Require a read-only report from either route. Never switch routes after a verdict or execution failure. Follow its clearance rules before committing completed work. Reapply them to new or changed tests in fixes. Do not repeat a review of an unchanged test revision. For `tld` skip this review.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 

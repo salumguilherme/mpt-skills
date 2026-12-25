@@ -24,7 +24,7 @@ Acceptance criteria written as concrete examples with ids, in the form `AC1 (sto
 
 Each **acceptance criterion** becomes one acceptance test at the highest confirmed seam that can observe it, with the criterion id at the start of the test's name (`AC1: ...`). The **test author** runs the tests and checks each fails for the right reason: the behaviour is missing at the seam, not a broken harness, a wrong import or a setup time-out. A test that passes before any code exists is also wrong, unless the behaviour already exists. The failing tests are committed on their own.
 
-Before the builder starts, the caller uses [tdd-test-reviewer](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd-test-reviewer.md) to check the committed reds independently. The author corrects any problems and a fresh reviewer checks the revision.
+Before the builder starts, the caller uses [tdd-test-reviewer](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd-test-reviewer.md) to check the committed reds independently. The caller starts a fresh named reviewer when available or a fresh independent subagent using the skill otherwise. The author corrects any problems and a fresh reviewer checks the revision.
 
 Then the **builder** takes one criterion at a time. Under `atdd` a slice is one criterion, and its acceptance test is the slice's test. The expected values in those tests come from the criteria, never from what the code returns.
 

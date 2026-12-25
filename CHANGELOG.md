@@ -1,5 +1,12 @@
 # mattpocock-skills
 
+## 1.8.0
+
+### Minor Changes
+
+- Add named `tdd-test-reviewer` agents for Claude Code and Codex. Both use the existing reviewer skill and follow the build's model selection.
+- Builds prefer the named reviewer. When it is unavailable, a fresh independent subagent uses the same skill.
+
 ## 1.7.0
 
 ### Minor Changes
