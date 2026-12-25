@@ -79,6 +79,81 @@ When the installer asks which skills to take, include `setup-matt-pocock-skills`
 
 </details>
 
+## Phoenix reporting for build agents
+
+The [worker launcher](./scripts/mpt-review/mpt-run) and [review command](./scripts/mpt-review/mpt-review) run from this checkout.
+Installing the plugin alone does not activate reporting.
+
+Set `git config --local mpt.phoenix true` in a project to trace workers
+and add shared fields to reviews. Linked worktrees share this setting.
+With the key unset, ordinary workers run without tracing and an explicit
+`mpt-review` invocation still requests a traced review. Setting the key
+to `false` suppresses worker tracing and stops traced reviews before launch.
+
+See the [project guide](./scripts/mpt-review/PHASE-1.md) for direct CLI
+and Herdr examples, execution IDs, receipts and recovery.
+
+### Set up traced test reviews
+
+[`mpt-review`](./scripts/mpt-review/mpt-review) runs the named
+[tdd-test-reviewer](./skills/engineering/tdd-test-reviewer/SKILL.md) and verifies
+its result in local Phoenix. One command link serves all projects. Each project
+chooses when to call it.
+
+**Before switching on**, keep this checkout at `~/dz/mpt-skills`. Install
+`opentelemetry-proto` in the Python 3 environment on your PATH in every project.
+The command uses isolated mode, so user-site packages are unavailable. Check
+the import from the project with `python3 -I -c 'import opentelemetry.proto'`.
+
+Install the reviewer skill at `~/.agents/skills/tdd-test-reviewer` and the
+[named Codex role](./agents/codex/tdd-test-reviewer.toml) in `~/.codex/agents/`
+or the [Claude Code role](./agents/claude/tdd-test-reviewer.md) in
+`~/.claude/agents/`. Sign in to the corresponding CLI. Start Phoenix on
+`127.0.0.1:6006` and enable Arize harness tracing. Codex uses
+`~/.arize/harness/venv/bin/arize-hook-codex-notify` and the
+`tdd-reviewer-comparison` project. Claude Code uses its installed hooks and
+the `claude-code` project.
+
+**Switch on** by linking the command once. If the path already exists, check
+its target before replacing it.
+
+```sh
+mkdir -p "$HOME/.local/bin"
+ln -s "$HOME/dz/mpt-skills/scripts/mpt-review/mpt-review" "$HOME/.local/bin/mpt-review"
+~/.local/bin/mpt-review --help
+```
+
+In each project's AGENTS.md or CLAUDE.md, tell the build caller to run
+`~/.local/bin/mpt-review` for test reviews. Only the caller invokes it. The
+delegator spawns the named reviewer once. Neither invokes the command again.
+
+From a clean checkout at the committed test revision, pass a brief outside
+the repo with the criteria, expected results, public seams, scoped diff and
+failing test evidence. Keep secrets out of the brief and traces.
+
+```sh
+~/.local/bin/mpt-review codex --stage acceptance --criterion AC-4 --revision HEAD --brief "$brief"
+```
+
+Use `claude` for Claude Code. Stages are `acceptance`, `inner` and `fix`.
+Record the scope, full revision, verdict and verified Phoenix trace URL for
+every review. Only `APPROVE` with exit 0 and a matching revision clears the
+gate. Stop on missing evidence, a failed command or an unverified trace.
+
+**Switch off for one project** by removing its traced review instruction if
+the project allows it. Direct reviews have no verified result span.
+**Remove the shared reviewer shortcut** by unlinking it after updating any
+projects that require it. Those projects will otherwise stop at review.
+
+```sh
+if [ "$(readlink "$HOME/.local/bin/mpt-review")" = "$HOME/dz/mpt-skills/scripts/mpt-review/mpt-review" ]; then
+  unlink "$HOME/.local/bin/mpt-review"
+fi
+```
+
+This leaves Phoenix, its hooks and the reviewer roles installed. Repeat the
+switch-on steps to restore the command.
+
 ## Try a feature
 
 Run `/setup-matt-pocock-skills` once in your project. It checks where you keep issues, triage labels, the glossary and architecture decisions. You can use GitHub issues or local Markdown files.

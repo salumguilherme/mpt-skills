@@ -1,0 +1,165 @@
+#!/usr/bin/env -S python3 -I -B
+"""Run a fresh, one-turn CLI worker with repository-scoped Phoenix reporting."""
+import argparse
+from contextlib import contextmanager
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import subprocess
+import sys
+import tempfile
+from urllib.parse import urlencode
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from execution import Execution, enabled, git, label, version
+
+
+def off_settings(env):
+    # Installed Arize hook settings take precedence over ARIZE_TRACE_ENABLED.
+    # Keep environment entries out of the file and out of the argument list.
+    path = Path.home() / ".claude/settings.json"
+    settings = json.loads(path.read_text()) if path.exists() else {}
+    for entries in settings.get("hooks", {}).values():
+        for group in entries:
+            group["hooks"] = [
+                h for h in group.get("hooks", [])
+                if not re.search(r"/\.arize/harness/venv/bin/arize-harness['\"]? hook claude ",
+                                 h.get("command", ""))
+            ]
+        entries[:] = [g for g in entries if g["hooks"]]
+    for key, value in settings.pop("env", {}).items():
+        env.setdefault(key, value)
+    settings["env"] = OFF
+    return json.dumps(settings).encode()
+
+
+OFF = {"ARIZE_TRACE_ENABLED": "false", "CLAUDE_CODE_ENABLE_TELEMETRY": "0",
+       "OTEL_TRACES_EXPORTER": "none", "OTEL_SDK_DISABLED": "true"}
+
+
+@contextmanager
+def local_settings(env):
+    # Claude requires a regular file. It reads this unlinked descriptor once.
+    with tempfile.TemporaryFile() as stream:
+        stream.write(off_settings(env))
+        stream.seek(0)
+        yield stream.fileno()
+
+
+def launch(args, brief, trace):
+    env = os.environ.copy()
+    if trace:
+        env.update(ARIZE_TRACE_ENABLED="true", PHOENIX_ENDPOINT=trace["BASE"],
+                   PHOENIX_PROJECT=trace["PROJECT"][args.harness])
+    else:
+        env.update(OFF)
+    flags = ["--model", args.model, "--effort", args.effort]
+    if args.harness == "claude":
+        cmd = ["claude", "-p", *flags, "--permission-mode", args.permission_mode]
+        if args.agent:
+            cmd.extend(["--agent", args.agent])
+        if not trace:
+            with local_settings(env) as fd:
+                return subprocess.run([*cmd, "--setting-sources", "project,local",
+                                       "--settings", f"/dev/fd/{fd}", "--", brief],
+                                      pass_fds=(fd,), env=env, stdin=subprocess.DEVNULL).returncode
+        cmd.extend(["--output-format", "json", "--"])
+    else:
+        cmd = ["codex", "exec", *flags, "--sandbox", args.sandbox]
+        if not trace:
+            return subprocess.run([*cmd, "--", brief], env=env, stdin=subprocess.DEVNULL).returncode
+        hook = Path.home() / ".arize/harness/venv/bin/arize-hook-codex-notify"
+        cmd.extend(["-c", "notify=" + json.dumps([str(hook)]), "--json", "--"])
+    return subprocess.check_output([*cmd, brief], text=True, stdin=subprocess.DEVNULL, env=env)
+
+
+def returned(harness, raw):
+    if harness == "claude":
+        item = json.loads(raw)
+        if item["is_error"] or item["subtype"] != "success":
+            raise ValueError("Claude failed")
+        return item["session_id"], item["result"]
+    rows = [json.loads(line) for line in raw.splitlines()]
+    sid, = [r["thread_id"] for r in rows if r["type"] == "thread.started"]
+    if rows[-1]["type"] != "turn.completed":
+        raise ValueError("Codex failed")
+    replies = [r["item"]["text"] for r in rows if r["type"] == "item.completed"
+               and r["item"].get("type") == "agent_message" and r["item"].get("phase") != "commentary"]
+    return sid, replies[-1]
+
+
+def worker_parent(rows, sid):
+    matches = [s for s in rows if s["attributes"].get("session.id") == sid
+               and not s.get("parent_id") and s["name"] == "Turn 1"]
+    if len(matches) > 1:
+        raise ValueError("Ambiguous native worker")
+    return matches[0] if matches else None
+
+
+def run(args):
+    brief = args.brief.read_text().strip()
+    if not brief:
+        raise ValueError("Empty brief")
+    if args.agent and not (Path.home() / ".claude/agents" / (args.agent + ".md")).is_file():
+        raise ValueError("Missing installed Claude user agent")
+    if not enabled():
+        return launch(args, brief, None)
+    trace = runpy.run_path(str(HERE / "mpt-review"))
+    role = args.agent or "default"
+    definition = Path.home() / ".claude/agents" / (role + ".md")
+    role_version = version(definition) if args.agent else "unversioned"
+    revision = git("rev-parse", "--verify", "HEAD")
+    with Execution(args.harness, role, role_version, args.stage, revision, args.scope) as job:
+        job.fields.update({"agent.requested_model": args.model, "agent.requested_effort": args.effort})
+        project = trace["PROJECT"][args.harness]
+        pid, = (p["id"] for p in trace["get"]("/v1/projects?limit=100") if p["name"] == project)
+        raw = launch(args, brief, trace)
+        sid, result = returned(args.harness, raw)
+        if not re.fullmatch("[0-9a-f-]{36}", sid) or not result.strip():
+            raise ValueError("Missing worker identity or response")
+        print(result, flush=True)
+        job.record("returned", session=sid)
+        path = f"/v1/projects/{pid}/spans?"
+        root = trace["lookup"](path + "parent_id=null&limit=100", lambda rows: worker_parent(rows, sid))
+        if root["status_code"] != "OK" or not root["attributes"].get("output.value"):
+            raise ValueError("Incomplete native worker response")
+        if args.agent and version(definition) != role_version:
+            raise ValueError("Role changed during execution")
+        fields = job.result(root, "RETURNED", True, git("rev-parse", "--verify", "HEAD"))
+        name = role + ".result"
+        span = trace["publish"](project, root, fields, name)
+        job.record("published", span_id=span)
+        verified = trace["lookup"](path + urlencode({"span_id": span}),
+                                   lambda rows: rows[0] if len(rows) == 1 else None)
+        trace["verify"](verified, root, fields, span, name)
+        url = f"{trace['BASE']}/projects/{pid}/traces/{root['context']['trace_id']}"
+        job.record("verified", span_id=span, url=url)
+        print(url, file=sys.stderr)
+    return 0
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("harness", choices=["claude", "codex"])
+    p.add_argument("--agent", type=label, help="Installed Claude user agent")
+    for option in ("stage", "scope", "model", "effort"):
+        p.add_argument("--" + option, type=label, required=True)
+    p.add_argument("--sandbox", choices=("read-only", "workspace-write"), default="read-only")
+    p.add_argument("--permission-mode", choices=("dontAsk", "default", "acceptEdits", "plan"), default="dontAsk")
+    p.add_argument("--brief", type=Path, required=True)
+    args = p.parse_args()
+    if args.agent and (args.harness != "claude" or args.agent == "tdd-test-reviewer"):
+        p.error("Use mpt-review for test review. Only Claude supports direct named workers.")
+    return run(args)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:
+        detail = str(e) if type(e) in (ValueError, TimeoutError) else type(e).__name__
+        print(f"mpt-run: {detail}", file=sys.stderr)
+        sys.exit(1)
