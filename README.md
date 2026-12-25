@@ -79,6 +79,67 @@ When the installer asks which skills to take, include `setup-matt-pocock-skills`
 
 </details>
 
+## Switch traced test reviews on or off
+
+[`mpt-review`](./scripts/mpt-review/mpt-review) runs the named
+[tdd-test-reviewer](./skills/engineering/tdd-test-reviewer/SKILL.md) and verifies
+its result in local Phoenix. One command link serves all projects. Each project
+chooses when to call it.
+
+**Before switching on**, keep this checkout at `~/dz/mpt-skills`. Install
+`opentelemetry-proto` in the Python 3 environment on your PATH in every project.
+The command uses isolated mode, so user-site packages are unavailable. Check
+the import from the project with `python3 -I -c 'import opentelemetry.proto'`.
+
+Install the reviewer skill at `~/.agents/skills/tdd-test-reviewer` and the
+[named Codex role](./agents/codex/tdd-test-reviewer.toml) in `~/.codex/agents/`
+or the [Claude Code role](./agents/claude/tdd-test-reviewer.md) in
+`~/.claude/agents/`. Sign in to the corresponding CLI. Start Phoenix on
+`127.0.0.1:6006` and enable Arize harness tracing. Codex uses
+`~/.arize/harness/venv/bin/arize-hook-codex-notify` and the
+`tdd-reviewer-comparison` project. Claude Code uses its installed hooks and
+the `claude-code` project.
+
+**Switch on** by linking the command once. If the path already exists, check
+its target before replacing it.
+
+```sh
+mkdir -p "$HOME/.local/bin"
+ln -s "$HOME/dz/mpt-skills/scripts/mpt-review/mpt-review" "$HOME/.local/bin/mpt-review"
+~/.local/bin/mpt-review --help
+```
+
+In each project's AGENTS.md or CLAUDE.md, tell the build caller to run
+`~/.local/bin/mpt-review` for test reviews. Only the caller invokes it. The
+delegator spawns the named reviewer once. Neither invokes the command again.
+
+From a clean checkout at the committed test revision, pass a brief outside
+the repo with the criteria, expected results, public seams, scoped diff and
+failing test evidence. Keep secrets out of the brief and traces.
+
+```sh
+~/.local/bin/mpt-review codex --stage acceptance --criterion AC-4 --revision HEAD --brief "$brief"
+```
+
+Use `claude` for Claude Code. Stages are `acceptance`, `inner` and `fix`.
+Record the scope, full revision, verdict and verified Phoenix trace URL for
+every review. Only `APPROVE` with exit 0 and a matching revision clears the
+gate. Stop on missing evidence, a failed command or an unverified trace.
+
+**Switch off for one project** by removing its traced review instruction if
+the project allows it. Direct reviews have no verified result span.
+**Switch off globally** by removing only the command link after updating any
+projects that require it. Those projects will otherwise stop at review.
+
+```sh
+if [ "$(readlink "$HOME/.local/bin/mpt-review")" = "$HOME/dz/mpt-skills/scripts/mpt-review/mpt-review" ]; then
+  unlink "$HOME/.local/bin/mpt-review"
+fi
+```
+
+This leaves Phoenix, its hooks and the reviewer roles installed. Repeat the
+switch-on steps to restore the command.
+
 ## Try a feature
 
 Run `/setup-matt-pocock-skills` once in your project. It checks where you keep issues, triage labels, the glossary and architecture decisions. You can use GitHub issues or local Markdown files.
