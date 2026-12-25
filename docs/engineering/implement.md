@@ -46,7 +46,7 @@ A run has five steps, in order:
 4. Run the full test suite once, at the end.
 5. Commit to the current branch, run [code-review](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/code-review.md) and commit any fixes on top.
 
-During a test-first build, [tdd-test-reviewer](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd-test-reviewer.md) checks committed acceptance reds before the builder starts and new or changed TDD tests before completion. That includes tests added in fixes. The build skill owns review so the same test revision gets one approval.
+During a test-first build, [tdd-test-reviewer](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd-test-reviewer.md) checks committed acceptance reds before the builder starts and new or changed TDD tests before completion. That includes tests added in fixes. The caller starts a fresh named reviewer when available or a fresh independent subagent using the skill otherwise. The build skill owns review so the same test revision gets one approval.
 
 One run covers one ticket. The tickets [to-tickets](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/to-tickets.md) produces are tracer-bullet vertical slices sized to fit a single fresh context window, so the intended rhythm is: clear context, implement one ticket, commit, clear again. Each run needs only its ticket and the spec, so you can discard the previous ticket's context.
 

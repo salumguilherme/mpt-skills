@@ -32,7 +32,7 @@ The skill's leading word is **flow**, a path *through* the skills rather than a 
 - **Standalones**, which sit off every flow and which you use on their own: the prototype, the questionnaire, the research run.
 - **A vocabulary layer underneath**, the two references the other skills pull in when the words rather than the process are the problem.
 
-For a test-first build, the router points to [tdd-test-reviewer](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd-test-reviewer.md) for independent review of the tests and seams. The caller runs it before the ATDD builder starts and before new or changed TDD tests land.
+For a test-first build, the router points to [tdd-test-reviewer](https://github.com/salumguilherme/mpt-skills/blob/main/docs/engineering/tdd-test-reviewer.md) for independent review of the tests and seams. The caller starts a fresh named reviewer when available or a fresh independent subagent using the skill otherwise. It runs the review before the ATDD builder starts and before new or changed TDD tests land.
 
 ## The phase boundary
 
